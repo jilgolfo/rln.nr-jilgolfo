@@ -37,9 +37,9 @@ An agent wrote this record. No person confirmed a decision unless its row says s
 
 | ID | Row | Ideal clause | Clause that the circuit meets | What an attacker is free to do | Cause | Evidence |
 | --- | --- | --- | --- | --- | --- | --- |
-| W1 | [P1.1](PROPOSITIONS.md) | [[j] < [L]](SPECIFICATION.md#p-1) | none established yet | The same low word can accompany a different field input to the slope hash. | refuted | [Accepted violation](../proofs/property_1/theorem_1.lean#L9) · [Case analysis](../proofs/property_1/TRUSTBOUNDARY.md#case-analysis) |
-| W2 | [P1.2](PROPOSITIONS.md) | [[L] < 2³²](SPECIFICATION.md#p-1) | none established yet | The leaf can commit to a larger limit than the comparison uses. | refuted | [Accepted violation](../proofs/property_2/theorem_2.lean#L9) · [Case analysis](../proofs/property_2/TRUSTBOUNDARY.md#case-analysis) |
-| W3 | [P2.1](PROPOSITIONS.md) | [Each direction is zero or one](SPECIFICATION.md#p-2) | none established yet | A nonbinary path can select the same ordering as a zero path. | refuted | [Accepted violation](../proofs/property_3/theorem_3.lean#L9) · [Case analysis](../proofs/property_3/TRUSTBOUNDARY.md#case-analysis) |
+| W1 | [P1.1](PROPOSITIONS.md) | [[j] < [L]](SPECIFICATION.md#p-1) | The original ID is below the limit if the ID fits 32 bits. [Conditional result](../proofs/property_4/Residual.lean#L7) | The same low word can accompany a different field input to the slope hash. | refuted | [Accepted violation](../proofs/property_1/theorem_1.lean#L9) · [Case analysis](../proofs/property_1/TRUSTBOUNDARY.md#case-analysis) |
+| W2 | [P1.2](PROPOSITIONS.md) | [[L] < 2³²](SPECIFICATION.md#p-1) | The original limit is positive. [Conditional result](../proofs/property_4/Residual.lean#L7) | The leaf can commit to a larger limit than the comparison uses. | refuted | [Accepted violation](../proofs/property_2/theorem_2.lean#L9) · [Case analysis](../proofs/property_2/TRUSTBOUNDARY.md#case-analysis) |
+| W3 | [P2.1](PROPOSITIONS.md) | [Each direction is zero or one](SPECIFICATION.md#p-2) | Exactly one selects the right branch. Every other field selects the left branch. [Conditional result](../proofs/property_4/Residual.lean#L17) | A nonbinary path can select the same ordering as a zero path. | refuted | [Accepted violation](../proofs/property_3/theorem_3.lean#L9) · [Case analysis](../proofs/property_3/TRUSTBOUNDARY.md#case-analysis) |
 
 ## 4. Corrections of this specification
 

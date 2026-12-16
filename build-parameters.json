@@ -273,7 +273,31 @@
           "crates/signal/proofs/property_2/theorem_2",
           "crates/signal/proofs/property_3/theorem_3",
           "crates/withdraw/proofs/property_1/Assignments",
-          "crates/withdraw/proofs/property_1/theorem_1"
+          "crates/withdraw/proofs/property_1/theorem_1",
+          "shared_proof_support/Observation",
+          "crates/signal/proofs/property_1/Lookup",
+          "crates/signal/proofs/property_1/Inversion",
+          "shared_proof_support/Contracts",
+          "crates/signal/proofs/property_4/Path",
+          "crates/signal/proofs/property_4/Binding",
+          "crates/signal/proofs/property_4/theorem_4",
+          "crates/signal/proofs/property_5/theorem_5",
+          "crates/signal/proofs/property_6/theorem_6",
+          "crates/signal/proofs/property_4/Residual",
+          "crates/signal/proofs/property_7/theorem_7",
+          "crates/withdraw/proofs/property_2/Lookup",
+          "crates/withdraw/proofs/property_2/theorem_2",
+          "crates/withdraw/proofs/property_3/theorem_3",
+          "crates/withdraw/proofs/property_4/theorem_4",
+          "crates/withdraw/proofs/property_5/theorem_5",
+          "crates/withdraw/proofs/property_6/theorem_6",
+          "crates/signal/proofs/property_8/theorem_8",
+          "crates/signal/proofs/property_9/theorem_9",
+          "crates/signal/proofs/property_10/Construction",
+          "crates/signal/proofs/property_10/theorem_10",
+          "crates/signal/proofs/property_11/theorem_11",
+          "crates/signal/proofs/property_12/theorem_12",
+          "crates/signal/proofs/property_13/theorem_13"
         ],
         "roots": {
           "RLN.Signal.satisfiable": {
@@ -334,6 +358,158 @@
           },
           "RLN.Withdraw.honest": {
             "module": "crates.withdraw.proofs.property_1.theorem_1",
+            "groups": [
+              "standard",
+              "bn254",
+              "environment"
+            ]
+          },
+          "RLN.Signal.membership": {
+            "module": "crates.signal.proofs.property_4.theorem_4",
+            "groups": [
+              "standard",
+              "bn254",
+              "environment"
+            ]
+          },
+          "RLN.Signal.residual": {
+            "module": "crates.signal.proofs.property_4.theorem_4",
+            "groups": [
+              "standard",
+              "bn254",
+              "environment"
+            ]
+          },
+          "RLN.Signal.ordering": {
+            "module": "crates.signal.proofs.property_4.theorem_4",
+            "groups": [
+              "standard",
+              "bn254",
+              "environment"
+            ]
+          },
+          "RLN.Signal.share": {
+            "module": "crates.signal.proofs.property_5.theorem_5",
+            "groups": [
+              "standard",
+              "bn254",
+              "environment"
+            ]
+          },
+          "RLN.Signal.nullifier": {
+            "module": "crates.signal.proofs.property_6.theorem_6",
+            "groups": [
+              "standard",
+              "bn254",
+              "environment"
+            ]
+          },
+          "RLN.Signal.unsound": {
+            "module": "crates.signal.proofs.property_7.theorem_7",
+            "groups": [
+              "standard",
+              "bn254",
+              "environment"
+            ]
+          },
+          "RLN.Signal.surviving": {
+            "module": "crates.signal.proofs.property_7.theorem_7",
+            "groups": [
+              "standard",
+              "bn254",
+              "environment"
+            ]
+          },
+          "RLN.Withdraw.commitment": {
+            "module": "crates.withdraw.proofs.property_2.theorem_2",
+            "groups": [
+              "standard",
+              "bn254",
+              "environment"
+            ]
+          },
+          "RLN.Withdraw.unsound": {
+            "module": "crates.withdraw.proofs.property_3.theorem_3",
+            "groups": [
+              "standard",
+              "bn254",
+              "environment"
+            ]
+          },
+          "RLN.Withdraw.surviving": {
+            "module": "crates.withdraw.proofs.property_3.theorem_3",
+            "groups": [
+              "standard",
+              "bn254",
+              "environment"
+            ]
+          },
+          "RLN.Withdraw.addressInput": {
+            "module": "crates.withdraw.proofs.property_4.theorem_4",
+            "groups": [
+              "standard",
+              "bn254",
+              "environment"
+            ]
+          },
+          "RLN.Withdraw.compute": {
+            "module": "crates.withdraw.proofs.property_5.theorem_5",
+            "groups": [
+              "standard",
+              "bn254",
+              "environment"
+            ]
+          },
+          "RLN.Withdraw.complete": {
+            "module": "crates.withdraw.proofs.property_6.theorem_6",
+            "groups": [
+              "standard",
+              "bn254",
+              "environment"
+            ]
+          },
+          "RLN.Signal.comparison": {
+            "module": "crates.signal.proofs.property_8.theorem_8",
+            "groups": [
+              "standard",
+              "bn254",
+              "environment"
+            ]
+          },
+          "RLN.Signal.selectors": {
+            "module": "crates.signal.proofs.property_9.theorem_9",
+            "groups": [
+              "standard",
+              "bn254",
+              "environment"
+            ]
+          },
+          "RLN.Signal.buildPath": {
+            "module": "crates.signal.proofs.property_10.theorem_10",
+            "groups": [
+              "standard",
+              "bn254",
+              "environment"
+            ]
+          },
+          "RLN.Signal.buildShare": {
+            "module": "crates.signal.proofs.property_11.theorem_11",
+            "groups": [
+              "standard",
+              "bn254",
+              "environment"
+            ]
+          },
+          "RLN.Signal.buildNullifier": {
+            "module": "crates.signal.proofs.property_12.theorem_12",
+            "groups": [
+              "standard",
+              "bn254",
+              "environment"
+            ]
+          },
+          "RLN.Signal.complete": {
+            "module": "crates.signal.proofs.property_13.theorem_13",
             "groups": [
               "standard",
               "bn254",
@@ -521,7 +697,31 @@
           "crates/signal/proofs/property_2/theorem_2.lean": "30d2108615cbf946f024ddbbd97c32f40a76fe12954e883a0a0e1b86b3c99785",
           "crates/signal/proofs/property_3/theorem_3.lean": "4e664bbe0109bd54915d49b0c47b4a9ded364058de3b743146c952e45c88b98d",
           "crates/withdraw/proofs/property_1/Assignments.lean": "996bce2cf98e77869aa801365157a0d96098ed3391b9c36a292ceb7abf963395",
-          "crates/withdraw/proofs/property_1/theorem_1.lean": "c609e68a452221a7c81f26bf90ddf9800ba328367403498dfb8a32eb3a773677"
+          "crates/withdraw/proofs/property_1/theorem_1.lean": "c609e68a452221a7c81f26bf90ddf9800ba328367403498dfb8a32eb3a773677",
+          "shared_proof_support/Observation.lean": "8aad538659d9d636e49e973efa7adc63cb748e52848796dbe84cd896c2d72f7d",
+          "crates/signal/proofs/property_1/Lookup.lean": "447de50b4215c596499ac960616cc376af691b35758bb816e3d68bdc2f91bba0",
+          "crates/signal/proofs/property_1/Inversion.lean": "5412c7568074a450b8e0ca1ab24167bfbad4fb54d1bd8d7059aed907ef1c06c1",
+          "shared_proof_support/Contracts.lean": "6d8b5a6f4af4538035f1261187a5a2572dd502e298ac3f5e7d447a5ec1db557d",
+          "crates/signal/proofs/property_4/Path.lean": "38c3545b7ac68cfe45de7003a7dc4e5f9c9eed63d7bfed8280ef4a9b8117991f",
+          "crates/signal/proofs/property_4/Binding.lean": "236e6982b7e2f0c68894223fd25f4584b5a7dbcc8b3d936968c8bf74e274ae82",
+          "crates/signal/proofs/property_4/theorem_4.lean": "dd0684bb58af2e884a408ec081d5674ffbdb2f359ac403667c0685f6b08b8d44",
+          "crates/signal/proofs/property_5/theorem_5.lean": "00d042d23b2474d1cd9eba3ce3bfb3e333d1bc2c6cbda2b11aedcee035e630af",
+          "crates/signal/proofs/property_6/theorem_6.lean": "468c64140364f082a56c2d28140443706f4ac097edb327f380b37311724e3db6",
+          "crates/signal/proofs/property_4/Residual.lean": "1374ec51f8e30b991717758c37ce66fd0c0f15898637181ff732f0fd26f9eca2",
+          "crates/signal/proofs/property_7/theorem_7.lean": "d4edc67a619f0e73efae681f26bd4bafe4c1b06fdce42364c53a95f399d18e58",
+          "crates/withdraw/proofs/property_2/Lookup.lean": "62b5a33170bcf53e1325ec53b09367dac3624c942b4834a2b5569d12ebdb7952",
+          "crates/withdraw/proofs/property_2/theorem_2.lean": "ad7ada5535841a73f5b0839d2ad1e062484f688bdaa7110066ee09bc5ccee6f5",
+          "crates/withdraw/proofs/property_3/theorem_3.lean": "821cf94971ab6a643a6aa30cddc9ed6f6b0c5bc03a5a77334c76a31ea15a5d4f",
+          "crates/withdraw/proofs/property_4/theorem_4.lean": "5fced13e291aebba091954eaeabef589f2f29a7db0e2bcafd901493a904f33cf",
+          "crates/withdraw/proofs/property_5/theorem_5.lean": "44baf270322a2543dfa967be5c90dfe4acc047a3f7d465ce35937d607cf5d4ed",
+          "crates/withdraw/proofs/property_6/theorem_6.lean": "648a4b22cf496a3c76b987968a824e148401f274a58b8c6426740b04adffd931",
+          "crates/signal/proofs/property_8/theorem_8.lean": "12e91316f55f860e8517badfbf94f54a79d1b82b1be6e7f9ebd3b138bb125387",
+          "crates/signal/proofs/property_9/theorem_9.lean": "fb5c785cd95c98186589474939e25b12a558b6fb4de48358bc50121f190d8efb",
+          "crates/signal/proofs/property_10/Construction.lean": "0df66298bea9a8bb1a8a9c18813ff547cfc873b7abfe4e6430d595be09c419f6",
+          "crates/signal/proofs/property_10/theorem_10.lean": "b699ed42b324aa895bc110abd6b4b5f7557b32d2fdf8ea3e95c593094baab537",
+          "crates/signal/proofs/property_11/theorem_11.lean": "33c809df332c247f4b4d8e11324caf0fc5e5eccfc84e2c6346db90852a288a99",
+          "crates/signal/proofs/property_12/theorem_12.lean": "44b59a587244975b27355f0d89ef3bd519218a79b5fe42f9bc2a9ecdc84fbd8f",
+          "crates/signal/proofs/property_13/theorem_13.lean": "01e04c416d3e28da495a4a4fd836a6d44bcf8cbc3079ee73428888bf87df2c4f"
         }
       },
       "properties": {
@@ -534,7 +734,12 @@
             "trust": "crates/signal/proofs/property_1/TRUSTBOUNDARY.md",
             "status": "disproven",
             "reason": "ID 2³² and limit one pass the comparison.",
-            "declaration": "RLN.Signal.counterOrder"
+            "declaration": "RLN.Signal.counterOrder",
+            "retained": {
+              "claim": "The original ID is below the limit if the ID fits 32 bits.",
+              "theorem": "crates/signal/proofs/property_4/Residual.lean",
+              "premise": "RLN.Contracts"
+            }
           },
           "P1.2": {
             "file_id": 2,
@@ -544,7 +749,12 @@
             "trust": "crates/signal/proofs/property_2/TRUSTBOUNDARY.md",
             "status": "disproven",
             "reason": "Limit 2³² + 1 and ID zero pass the comparison.",
-            "declaration": "RLN.Signal.limitWidth"
+            "declaration": "RLN.Signal.limitWidth",
+            "retained": {
+              "claim": "The original limit is positive.",
+              "theorem": "crates/signal/proofs/property_4/Residual.lean",
+              "premise": "RLN.Contracts"
+            }
           },
           "P2.1": {
             "file_id": 3,
@@ -554,7 +764,12 @@
             "trust": "crates/signal/proofs/property_3/TRUSTBOUNDARY.md",
             "status": "disproven",
             "reason": "Every supplied direction can be two.",
-            "declaration": "RLN.Signal.direction"
+            "declaration": "RLN.Signal.direction",
+            "retained": {
+              "claim": "Exactly one selects the right branch. Every other field selects the left branch.",
+              "theorem": "crates/signal/proofs/property_4/Residual.lean",
+              "premise": "RLN.Contracts"
+            }
           },
           "P3.1": {
             "file_id": 4,
@@ -646,7 +861,11 @@
             "trust": "crates/withdraw/proofs/property_1/TRUSTBOUNDARY.md",
             "status": "disproven",
             "reason": "The public address 2¹⁶⁰ is accepted.",
-            "declaration": "RLN.Withdraw.recipient"
+            "declaration": "RLN.Withdraw.recipient",
+            "retained": {
+              "claim": "none",
+              "theorem": "crates/withdraw/proofs/property_1/Assignments.lean"
+            }
           },
           "P2.1": {
             "file_id": 2,

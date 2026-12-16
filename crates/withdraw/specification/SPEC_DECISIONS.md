@@ -32,7 +32,7 @@ An agent wrote this record. No person confirmed a decision unless its row says s
 
 | ID | Row | Ideal clause | Clause that the circuit meets | What an attacker is free to do | Cause | Evidence |
 | --- | --- | --- | --- | --- | --- | --- |
-| W1 | [P1.1](PROPOSITIONS.md) | [[A] < 2¹⁶⁰](SPECIFICATION.md#p-1) | none established yet | The field can fall outside the canonical Ethereum address space. | refuted | [Accepted violation](../proofs/property_1/theorem_1.lean#L9) · [Case analysis](../proofs/property_1/TRUSTBOUNDARY.md#case-analysis) |
+| W1 | [P1.1](PROPOSITIONS.md) | [[A] < 2¹⁶⁰](SPECIFICATION.md#p-1) | No recipient restriction follows. Every address field admits a successful return. [All addresses](../proofs/property_1/Assignments.lean#L9) | The field can fall outside the canonical Ethereum address space. | refuted | [Accepted violation](../proofs/property_1/theorem_1.lean#L9) · [Case analysis](../proofs/property_1/TRUSTBOUNDARY.md#case-analysis) |
 
 ## 4. Corrections of this specification
 
