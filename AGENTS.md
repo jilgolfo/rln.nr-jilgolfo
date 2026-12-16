@@ -39,6 +39,14 @@ To include Lean compilation, run
 python3 shared_proof_support/helper/global/extract.py
 ```
 
-This step requires the nine Lake dependencies listed in the build record. The agent review reproduced all 26 files, compiled both entries and checked 24 declarations. See the [environment inventory](shared_proof_support/ENVIRONMENT.md). The full constants module took about 25 minutes and the build can use over 20 GB of memory. Proofs are pending.
+This step requires the nine Lake dependencies listed in the build record. The agent review reproduced all 26 files, compiled both entries and checked 24 declarations. See the [environment inventory](shared_proof_support/ENVIRONMENT.md). The full constants module took about 25 minutes and the build can use over 20 GB of memory. Both generated entries have checked satisfiability proofs.
 
 See the extraction inventories for [signal](crates/signal/transpile_lampe/TRUSTBOUNDARY.md), [withdraw](crates/withdraw/transpile_lampe/TRUSTBOUNDARY.md) and [Poseidon](external/poseidon/transpile_lampe/TRUSTBOUNDARY.md).
+
+After extraction and compilation, check the proof inputs, compile the Lean modules in dependency order and compare the kernel inventories using
+
+```sh
+python3 shared_proof_support/helper/global/check.py
+```
+
+The helper stores compiled modules and replay receipts under `.agent/v001/`. It reuses matching artifacts after checking transitive input hashes. See the [signal proof](crates/signal/proofs/satisfiability/theorem.lean) and [withdraw proof](crates/withdraw/proofs/satisfiability/theorem.lean).
