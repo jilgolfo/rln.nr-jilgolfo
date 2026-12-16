@@ -818,7 +818,9 @@
             "claim": "Exact comparison — S(x,w)\\Rightarrow \\exists t,\\ j_t=[j]\\lt L_t=[L]",
             "theorem": "crates/signal/proofs/property_8/theorem_8.lean",
             "trust": "crates/signal/proofs/property_8/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified",
+            "reason": "Check the one-, two- and three-input Poseidon contracts.",
+            "declaration": "RLN.Signal.comparison"
           },
           "Q2.1": {
             "file_id": 9,
@@ -826,7 +828,9 @@
             "claim": "Exact selectors — S(x,w)\\Rightarrow \\exists t,\\ \\forall i\\lt16,\\ d_{t,i}=[b_i]",
             "theorem": "crates/signal/proofs/property_9/theorem_9.lean",
             "trust": "crates/signal/proofs/property_9/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified",
+            "reason": "Check the one-, two- and three-input Poseidon contracts.",
+            "declaration": "RLN.Signal.selectors"
           },
           "Q3.1": {
             "file_id": 10,
@@ -834,7 +838,10 @@
             "claim": "Leaf and node calls — S(x,w)\\Rightarrow \\exists t,\\ c_t=c,\\ \\forall i\\le16,\\ r_{t,i}=r_i,\\ R_o=r_{t,16}",
             "theorem": "crates/signal/proofs/property_10/theorem_10.lean",
             "trust": "crates/signal/proofs/property_10/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified (logical assumptions)",
+            "reason": "Check the one-, two- and three-input Poseidon contracts.",
+            "declaration": "RLN.Signal.buildPath",
+            "premise": "RLN.Contracts"
           },
           "Q4.1": {
             "file_id": 11,
@@ -842,7 +849,10 @@
             "claim": "Slope call and share — S(x,w)\\Rightarrow \\exists t,\\ a_t=H_3(s,E,j),\\ Y=s+a_tX",
             "theorem": "crates/signal/proofs/property_11/theorem_11.lean",
             "trust": "crates/signal/proofs/property_11/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified (logical assumptions)",
+            "reason": "Check the one-, two- and three-input Poseidon contracts.",
+            "declaration": "RLN.Signal.buildShare",
+            "premise": "RLN.Contracts"
           },
           "Q5.1": {
             "file_id": 12,
@@ -850,7 +860,10 @@
             "claim": "Hash the same slope — S(x,w)\\Rightarrow \\exists t,\\ a_t=a,\\ N=H_1(a_t)",
             "theorem": "crates/signal/proofs/property_12/theorem_12.lean",
             "trust": "crates/signal/proofs/property_12/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified (logical assumptions)",
+            "reason": "Check the one-, two- and three-input Poseidon contracts.",
+            "declaration": "RLN.Signal.buildNullifier",
+            "premise": "RLN.Contracts"
           },
           "Q-shared.1": {
             "file_id": 13,
@@ -901,7 +914,9 @@
             "claim": "Supply the canonical address — S(x,w)\\Rightarrow \\exists t,\\ A_t=A,\\ [A_t]\\lt2^{160}",
             "theorem": "crates/withdraw/proofs/property_4/theorem_4.lean",
             "trust": "crates/withdraw/proofs/property_4/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified",
+            "reason": "Check the one-input Poseidon contract.",
+            "declaration": "RLN.Withdraw.addressInput"
           },
           "Q2.1": {
             "file_id": 5,
@@ -909,7 +924,10 @@
             "claim": "Compute the commitment — S(x,w)\\Rightarrow \\exists t,\\ c_t=H_1(s)=C",
             "theorem": "crates/withdraw/proofs/property_5/theorem_5.lean",
             "trust": "crates/withdraw/proofs/property_5/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified (logical assumptions)",
+            "reason": "Check the one-input Poseidon contract.",
+            "declaration": "RLN.Withdraw.compute",
+            "premise": "RLN.Contract1"
           },
           "Q-shared.1": {
             "file_id": 6,
@@ -931,10 +949,10 @@
             "disproven": 3
           },
           "completeness": {
-            "pending": 6,
+            "pending": 1,
             "partially verified": 0,
-            "verified (logical assumptions)": 0,
-            "verified": 0,
+            "verified (logical assumptions)": 3,
+            "verified": 2,
             "disproven": 0
           }
         },
@@ -947,10 +965,10 @@
             "disproven": 1
           },
           "completeness": {
-            "pending": 3,
+            "pending": 1,
             "partially verified": 0,
-            "verified (logical assumptions)": 0,
-            "verified": 0,
+            "verified (logical assumptions)": 1,
+            "verified": 1,
             "disproven": 0
           }
         }
