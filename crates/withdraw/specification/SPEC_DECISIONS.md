@@ -30,7 +30,9 @@ An agent wrote this record. No person confirmed a decision unless its row says s
 
 [Honest assignment check](../proofs/property_1/Assignments.lean) · The zero recipient in the existence proof fits 160 bits. The [Ethereum address format](https://ethereum.org/en/developers/docs/accounts/) motivates D2. The owner specifies a field denoting an address and leaves the component responsible for canonical encoding open.
 
-None.
+| ID | Row | Ideal clause | Clause that the circuit meets | What an attacker is free to do | Cause | Evidence |
+| --- | --- | --- | --- | --- | --- | --- |
+| W1 | [P1.1](PROPOSITIONS.md) | [[A] < 2¹⁶⁰](SPECIFICATION.md#p-1) | none established yet | The field can fall outside the canonical Ethereum address space. | refuted | [Accepted violation](../proofs/property_1/theorem_1.lean#L9) · [Case analysis](../proofs/property_1/TRUSTBOUNDARY.md#case-analysis) |
 
 ## 4. Corrections of this specification
 

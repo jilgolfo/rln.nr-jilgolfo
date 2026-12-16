@@ -267,7 +267,13 @@
           "crates/signal/proofs/satisfiability/Signal",
           "crates/signal/proofs/satisfiability/theorem",
           "crates/withdraw/proofs/satisfiability/Withdraw",
-          "crates/withdraw/proofs/satisfiability/theorem"
+          "crates/withdraw/proofs/satisfiability/theorem",
+          "crates/signal/proofs/property_1/Assignments",
+          "crates/signal/proofs/property_1/theorem_1",
+          "crates/signal/proofs/property_2/theorem_2",
+          "crates/signal/proofs/property_3/theorem_3",
+          "crates/withdraw/proofs/property_1/Assignments",
+          "crates/withdraw/proofs/property_1/theorem_1"
         ],
         "roots": {
           "RLN.Signal.satisfiable": {
@@ -280,6 +286,54 @@
           },
           "RLN.Withdraw.satisfiable": {
             "module": "crates.withdraw.proofs.satisfiability.«theorem»",
+            "groups": [
+              "standard",
+              "bn254",
+              "environment"
+            ]
+          },
+          "RLN.Signal.counterOrder": {
+            "module": "crates.signal.proofs.property_1.theorem_1",
+            "groups": [
+              "standard",
+              "bn254",
+              "environment"
+            ]
+          },
+          "RLN.Signal.honest": {
+            "module": "crates.signal.proofs.property_1.theorem_1",
+            "groups": [
+              "standard",
+              "bn254",
+              "environment"
+            ]
+          },
+          "RLN.Signal.limitWidth": {
+            "module": "crates.signal.proofs.property_2.theorem_2",
+            "groups": [
+              "standard",
+              "bn254",
+              "environment"
+            ]
+          },
+          "RLN.Signal.direction": {
+            "module": "crates.signal.proofs.property_3.theorem_3",
+            "groups": [
+              "standard",
+              "bn254",
+              "environment"
+            ]
+          },
+          "RLN.Withdraw.recipient": {
+            "module": "crates.withdraw.proofs.property_1.theorem_1",
+            "groups": [
+              "standard",
+              "bn254",
+              "environment"
+            ]
+          },
+          "RLN.Withdraw.honest": {
+            "module": "crates.withdraw.proofs.property_1.theorem_1",
             "groups": [
               "standard",
               "bn254",
@@ -461,7 +515,13 @@
           "crates/signal/proofs/satisfiability/Signal.lean": "1829d5133c801b64a5cdc644783e3069699724b15187b4150285dc9d4c1abb7f",
           "crates/signal/proofs/satisfiability/theorem.lean": "c3a5271812c50bde2748a581c97b3f7efb9ea2f59a48109271b14ccb6b51d083",
           "crates/withdraw/proofs/satisfiability/Withdraw.lean": "a38dcc0ac62618f28a3ac8f236b14d15204e8187b82cce5d990a89cb8bafc87a",
-          "crates/withdraw/proofs/satisfiability/theorem.lean": "30d9959ba3ca9836623e81ba98293d8769640cd0fcdc9bc7bf72ce551802ab49"
+          "crates/withdraw/proofs/satisfiability/theorem.lean": "30d9959ba3ca9836623e81ba98293d8769640cd0fcdc9bc7bf72ce551802ab49",
+          "crates/signal/proofs/property_1/Assignments.lean": "faa89f2fe37b4d1447a1a674547669911d9e97e81ebaddb9583cc24e7dfc6921",
+          "crates/signal/proofs/property_1/theorem_1.lean": "0d08ce95204234bba90e8108127c8b21e9742c033f5409aa7829e1991418a628",
+          "crates/signal/proofs/property_2/theorem_2.lean": "30d2108615cbf946f024ddbbd97c32f40a76fe12954e883a0a0e1b86b3c99785",
+          "crates/signal/proofs/property_3/theorem_3.lean": "4e664bbe0109bd54915d49b0c47b4a9ded364058de3b743146c952e45c88b98d",
+          "crates/withdraw/proofs/property_1/Assignments.lean": "996bce2cf98e77869aa801365157a0d96098ed3391b9c36a292ceb7abf963395",
+          "crates/withdraw/proofs/property_1/theorem_1.lean": "c609e68a452221a7c81f26bf90ddf9800ba328367403498dfb8a32eb3a773677"
         }
       },
       "properties": {
@@ -469,26 +529,32 @@
           "P1.1": {
             "file_id": 1,
             "direction": "soundness",
-            "claim": "Counter order — R(x,w)\\Rightarrow [j]\\lt[L]",
+            "claim": "The ID need not be below the limit — R(x,w)\\Rightarrow [j]\\lt[L]",
             "theorem": "crates/signal/proofs/property_1/theorem_1.lean",
             "trust": "crates/signal/proofs/property_1/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "disproven",
+            "reason": "ID 2³² and limit one pass the comparison.",
+            "declaration": "RLN.Signal.counterOrder"
           },
           "P1.2": {
             "file_id": 2,
             "direction": "soundness",
-            "claim": "Limit width — R(x,w)\\Rightarrow [L]\\lt2^{32}",
+            "claim": "The limit need not fit 32 bits — R(x,w)\\Rightarrow [L]\\lt2^{32}",
             "theorem": "crates/signal/proofs/property_2/theorem_2.lean",
             "trust": "crates/signal/proofs/property_2/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "disproven",
+            "reason": "Limit 2³² + 1 and ID zero pass the comparison.",
+            "declaration": "RLN.Signal.limitWidth"
           },
           "P2.1": {
             "file_id": 3,
             "direction": "soundness",
-            "claim": "Direction encoding — R(x,w)\\Rightarrow \\forall i\\lt16,\\ b_i\\in\\{0,1\\}",
+            "claim": "The direction field need not be a bit — R(x,w)\\Rightarrow \\forall i\\lt16,\\ b_i\\in\\{0,1\\}",
             "theorem": "crates/signal/proofs/property_3/theorem_3.lean",
             "trust": "crates/signal/proofs/property_3/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "disproven",
+            "reason": "Every supplied direction can be two.",
+            "declaration": "RLN.Signal.direction"
           },
           "P3.1": {
             "file_id": 4,
@@ -575,10 +641,12 @@
           "P1.1": {
             "file_id": 1,
             "direction": "soundness",
-            "claim": "Recipient encoding — R(x,w)\\Rightarrow [A]\\lt2^{160}",
+            "claim": "The recipient field need not fit 160 bits — R(x,w)\\Rightarrow [A]\\lt2^{160}",
             "theorem": "crates/withdraw/proofs/property_1/theorem_1.lean",
             "trust": "crates/withdraw/proofs/property_1/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "disproven",
+            "reason": "The public address 2¹⁶⁰ is accepted.",
+            "declaration": "RLN.Withdraw.recipient"
           },
           "P2.1": {
             "file_id": 2,
@@ -625,11 +693,11 @@
       "property_counts": {
         "signal": {
           "soundness": {
-            "pending": 7,
+            "pending": 4,
             "partially verified": 0,
             "verified (logical assumptions)": 0,
             "verified": 0,
-            "disproven": 0
+            "disproven": 3
           },
           "completeness": {
             "pending": 6,
@@ -641,11 +709,11 @@
         },
         "withdraw": {
           "soundness": {
-            "pending": 3,
+            "pending": 2,
             "partially verified": 0,
             "verified (logical assumptions)": 0,
             "verified": 0,
-            "disproven": 0
+            "disproven": 1
           },
           "completeness": {
             "pending": 3,

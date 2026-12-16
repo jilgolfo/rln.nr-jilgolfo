@@ -35,7 +35,11 @@ An agent wrote this record. No person confirmed a decision unless its row says s
 
 [Honest assignment check](../proofs/property_1/Assignments.lean) · The zero counter is below the limit of one, both values fit 32 bits and all sixteen supplied directions are zero. The formal range permits zero. D2 applies the width to the supplied values before any cast.
 
-None.
+| ID | Row | Ideal clause | Clause that the circuit meets | What an attacker is free to do | Cause | Evidence |
+| --- | --- | --- | --- | --- | --- | --- |
+| W1 | [P1.1](PROPOSITIONS.md) | [[j] < [L]](SPECIFICATION.md#p-1) | none established yet | The same low word can accompany a different field input to the slope hash. | refuted | [Accepted violation](../proofs/property_1/theorem_1.lean#L9) · [Case analysis](../proofs/property_1/TRUSTBOUNDARY.md#case-analysis) |
+| W2 | [P1.2](PROPOSITIONS.md) | [[L] < 2³²](SPECIFICATION.md#p-1) | none established yet | The leaf can commit to a larger limit than the comparison uses. | refuted | [Accepted violation](../proofs/property_2/theorem_2.lean#L9) · [Case analysis](../proofs/property_2/TRUSTBOUNDARY.md#case-analysis) |
+| W3 | [P2.1](PROPOSITIONS.md) | [Each direction is zero or one](SPECIFICATION.md#p-2) | none established yet | A nonbinary path can select the same ordering as a zero path. | refuted | [Accepted violation](../proofs/property_3/theorem_3.lean#L9) · [Case analysis](../proofs/property_3/TRUSTBOUNDARY.md#case-analysis) |
 
 ## 4. Corrections of this specification
 
