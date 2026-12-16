@@ -8,7 +8,7 @@ For R(x,w), the public assignment x includes the signal hash, external nullifier
 
 The inspected definitions are [`signal-0.0.0::main` and `DEPTH`](signal-0.0.0/Extracted/Main.lean#L10-L25), [`compute_merkle_root` and `less_than`](signal-0.0.0/Extracted/Utils.lean#L10-L28) and [the generated environment](signal-0.0.0/Extracted.lean). The entry calls the [shared Poseidon functions](../../../external/poseidon/transpile_lampe/TRUSTBOUNDARY.md) with one, two and three inputs.
 
-The agent review reproduced the generated files byte for byte. Compilation and kernel inspection are pending. This inventory credits no validation theorem.
+The agent review reproduced the generated files byte for byte. Lean 4.29.1 compiled the definitions. The agent review checked the named declarations and their environment with `Lean.collectAxioms`. This inventory credits no validation theorem.
 
 ## Case analysis
 
@@ -20,7 +20,7 @@ The agent review reproduced the generated files byte for byte. Compilation and k
 | Original field operands are each representable in 32 bits | not in the circuit | none | [Inputs](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/signal/src/main.nr#L15-L22) · [Casts](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/signal/src/utils.nr#L19-L24) | none found |
 | Share and nullifier use the same coefficient | proof open | none | [Return path](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/signal/src/main.nr#L34-L41) | not needed |
 
-The next step is to compile the generated definitions against the pinned dependencies and inspect their kernel dependencies. Extraction alone leaves successful execution open.
+The definitions typecheck. Successful execution requires a separate derivation from Lampe’s rules.
 
 ## Circuit trust boundary
 
@@ -30,6 +30,10 @@ The next step is to compile the generated definitions against the pinned depende
 
 <details>
 <summary>Compiler assumptions</summary>
+
+- **Generated environment** · [unresolved]
+
+  The standard library contributes 102 compiler-generated decisions for the two ECDSA curves through the environment. The individual circuit and hash definitions use only standard Lean assumptions. [Full names, consuming lemmas and source lines](../../../shared_proof_support/ENVIRONMENT.md)
 
 - **Source correspondence** · [unresolved]
 
@@ -44,6 +48,10 @@ The next step is to compile the generated definitions against the pinned depende
 <details>
 <summary>Lean standard assumptions</summary>
 
-The kernel dependency inventory awaits compilation and a `Lean.collectAxioms` check on the named declarations.
+The standard assumptions for the inspected declarations and environment follow. The following paths start at [the array construction in main](signal-0.0.0/Extracted/Main.lean#L13).
+
+- `propext` · [resolved] The `mkArray` rule uses `Lampe.Builtin.newGenericPureBuiltin._proof_1`, whose simplification uses `eq_true`. [Array.lean](https://github.com/PlanetMacro/lampe/blob/f95ffc03fa5d01b148a14c1e3fa0e7897f8db9e4/Lampe/Lampe/Builtin/Array.lean#L83-L86) · [Basic.lean](https://github.com/PlanetMacro/lampe/blob/f95ffc03fa5d01b148a14c1e3fa0e7897f8db9e4/Lampe/Lampe/Builtin/Basic.lean#L144-L156)
+- `Quot.sound` · [resolved] `Expr.callBuiltin` carries a frame rule using `Finmap.Disjoint`. Membership uses multiset keys and `Multiset.map._proof_1`. [Builtin frame](https://github.com/PlanetMacro/lampe/blob/f95ffc03fa5d01b148a14c1e3fa0e7897f8db9e4/Lampe/Lampe/Builtin/Basic.lean#L55-L71)
+- `Classical.choice` · [resolved] `mkArray` calls `HList.toVec` and `HList.toList`. Their length argument uses `List.replicate_cons` and classical decidability through the order lemmas in its proof. [Array.lean](https://github.com/PlanetMacro/lampe/blob/f95ffc03fa5d01b148a14c1e3fa0e7897f8db9e4/Lampe/Lampe/Builtin/Array.lean#L83-L86) · [Basic.lean](https://github.com/PlanetMacro/lampe/blob/f95ffc03fa5d01b148a14c1e3fa0e7897f8db9e4/Lampe/Lampe/Builtin/Basic.lean#L7-L44)
 
 </details>

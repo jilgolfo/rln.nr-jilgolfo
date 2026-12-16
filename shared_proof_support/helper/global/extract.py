@@ -88,6 +88,10 @@ def configure(project):
             raise SystemExit(f"Unexpected upstream configuration in {config}")
         content = content.replace(default, f'path = "../../../.agent/{RECORD["selected"]}/cache/lampe/{folder}"')
     content = content.replace("../../../external/poseidon/lampe", "../../../external/poseidon/transpile_lampe")
+    if 'name = "poseidon-0.0.0"' in content.split("[[lean_lib]]")[0]:
+        # Large round-constant arrays expand to nested Lampe let bindings.
+        content = content.replace('[[lean_lib]]', 'moreLeanArgs = ["--tstack=262144"]\n\n[[lean_lib]]')
+        content += "[leanOptions]\nmaxRecDepth = 65536\nmaxHeartbeats = 0\n"
     config.write_text(content.rstrip() + "\n")
 
 

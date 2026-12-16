@@ -39,6 +39,6 @@ To include Lean compilation, run
 python3 shared_proof_support/helper/global/extract.py
 ```
 
-This step requires the nine Lake dependencies listed in the build record. The agent review has reproduced extraction. Compilation, kernel inspection and proofs await the dependency build.
+This step requires the nine Lake dependencies listed in the build record. The agent review reproduced all 26 files, compiled both entries and checked 24 declarations. See the [environment inventory](shared_proof_support/ENVIRONMENT.md). The full constants module took about 25 minutes and the build can use over 20 GB of memory. Proofs are pending.
 
 See the extraction inventories for [signal](crates/signal/transpile_lampe/TRUSTBOUNDARY.md), [withdraw](crates/withdraw/transpile_lampe/TRUSTBOUNDARY.md) and [Poseidon](external/poseidon/transpile_lampe/TRUSTBOUNDARY.md).

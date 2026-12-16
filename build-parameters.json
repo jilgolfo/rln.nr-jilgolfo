@@ -83,7 +83,7 @@
             "path": "crates/signal/transpile_lampe",
             "module": "signal-0.0.0",
             "extraction": "matched",
-            "lean_compilation": "pending",
+            "lean_compilation": "passed",
             "dependencies": [
               "external/poseidon"
             ],
@@ -107,7 +107,7 @@
             "path": "crates/withdraw/transpile_lampe",
             "module": "withdraw-0.0.0",
             "extraction": "matched",
-            "lean_compilation": "pending",
+            "lean_compilation": "passed",
             "dependencies": [
               "external/poseidon"
             ],
@@ -128,7 +128,7 @@
           "path": "external/poseidon/transpile_lampe",
           "module": "poseidon-0.0.0",
           "extraction": "matched",
-          "lean_compilation": "pending",
+          "lean_compilation": "passed",
           "patches": [
             "external/poseidon/patches/src/poseidon/mod.diff"
           ]
@@ -137,7 +137,7 @@
       "translation": {
         "extract": "python3 shared_proof_support/helper/global/extract.py --extract-only",
         "build": "python3 shared_proof_support/helper/global/extract.py",
-        "lean_compilation": "pending",
+        "lean_compilation": "passed",
         "proofs": "pending",
         "field": "BN254 scalar field",
         "sha256": {
@@ -172,7 +172,7 @@
           "crates/withdraw/transpile_lampe/withdraw-0.0.0.lean": "9d3010b3d67f55465b8288e51f8d93a818c85262dbb8ad307840d0c8c554a80b",
           "external/poseidon/patches/src/poseidon/mod.diff": "d4d905f939b23f7c8eafc34b6f5eceffbeb80d9f059b2c50fbb03e3e5aa66e7a",
           "external/poseidon/patches/src/poseidon/mod_patch.nr": "8442491cd5a91b08f362d9f82b2a9d94c71a8c8102441b4e9d446a613611f8b3",
-          "external/poseidon/transpile_lampe/lakefile.toml": "6edc66e0a9355f7763ea0b24173dc9bd74f57e3d6e164b89f2aa096666ce98b4",
+          "external/poseidon/transpile_lampe/lakefile.toml": "dc692448ce0497af6b82e9c8ce4fac90e06c73439269528a950aec15e09e01e9",
           "external/poseidon/transpile_lampe/lean-toolchain": "7dc000621e0046d1aada809e2b7177e64454645cf4c741e9daaf79c99ec2e7a2",
           "external/poseidon/transpile_lampe/poseidon-0.0.0/Extracted/Bench.lean": "8732d9dbb5320ee93d186cfc09236e24f0b8a5435820c44f5179ece8fdb24830",
           "external/poseidon/transpile_lampe/poseidon-0.0.0/Extracted/GeneratedTypes.lean": "7bd011009488daf1f2bf47d1878611ddf1e4d45c397e2836eddbd603467ec071",
@@ -187,10 +187,51 @@
           "external/poseidon/transpile_lampe/poseidon-0.0.0.lean": "657761dffc5be050457bbb6c8ed072128ac96129f8d9e5742acfe584b2f1cab7",
           "lakefile.toml": "384503302ccbeae3f645b835d71e086a692f752820759fd00288dcd3f0929983",
           "lean-toolchain": "7dc000621e0046d1aada809e2b7177e64454645cf4c741e9daaf79c99ec2e7a2",
-          "shared_proof_support/helper/global/extract.py": "8e75fbe9fa94b77a79d86d72a4ad9ae0ca1a1056965eb26ce9a6a5ffeeec4059",
-          "shared_proof_support/helper/global/nargo-cache.diff": "04580cd6b2da8bfdb12cca571e7e023dc126c15f6ce782dbbda044ba1aac5b94"
+          "shared_proof_support/helper/global/extract.py": "1296beca436906ae5264ac558854c4d3ab501cb01e8ec174ad3645d8b15d6c3c",
+          "shared_proof_support/helper/global/nargo-cache.diff": "04580cd6b2da8bfdb12cca571e7e023dc126c15f6ce782dbbda044ba1aac5b94",
+          "lake-manifest.json": "18c2c7767b2dab4b68619f372397aaf1052e692cefca893eea237f6c5e120398"
         },
-        "status": "Extraction reproduced. Offline Lake dependency resolution stopped at batteries. Compilation and kernel checks pending."
+        "status": "Reproduced extraction, compiled the shared package and both entries, checked declaration dependencies.",
+        "kernel_inventory": {
+          "declarations": [
+            "\u00absignal-0.0.0::main\u00bb",
+            "\u00absignal-0.0.0::DEPTH\u00bb",
+            "\u00absignal-0.0.0::utils::less_than\u00bb",
+            "\u00absignal-0.0.0::utils::compute_merkle_root\u00bb",
+            "\u00abwithdraw-0.0.0::main\u00bb",
+            "\u00absignal-0.0.0\u00bb.env",
+            "\u00abwithdraw-0.0.0\u00bb.env",
+            "\u00abposeidon-0.0.0\u00bb.env",
+            "\u00abposeidon-0.0.0::poseidon::bn254::hash_1\u00bb",
+            "\u00abposeidon-0.0.0::poseidon::bn254::hash_2\u00bb",
+            "\u00abposeidon-0.0.0::poseidon::bn254::hash_3\u00bb",
+            "\u00abposeidon-0.0.0::poseidon::bn254::perm::x5_2\u00bb",
+            "\u00abposeidon-0.0.0::poseidon::bn254::perm::x5_3\u00bb",
+            "\u00abposeidon-0.0.0::poseidon::bn254::perm::x5_4\u00bb",
+            "\u00abposeidon-0.0.0::poseidon::bn254::consts::alpha\u00bb",
+            "\u00abposeidon-0.0.0::poseidon::bn254::consts::x5_2_config\u00bb",
+            "\u00abposeidon-0.0.0::poseidon::bn254::consts::x5_3_config\u00bb",
+            "\u00abposeidon-0.0.0::poseidon::bn254::consts::x5_4_config\u00bb",
+            "\u00abposeidon-0.0.0::poseidon::config\u00bb",
+            "\u00abposeidon-0.0.0::poseidon::permute\u00bb",
+            "\u00abposeidon-0.0.0::poseidon::apply_matrix\u00bb",
+            "\u00abposeidon-0.0.0::poseidon::sigma\u00bb",
+            "\u00abstd-1.0.0-beta.14::field::pow_32\u00bb",
+            "\u00abstd-1.0.0-beta.14::field::to_le_bits\u00bb"
+          ],
+          "standard": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "environment_native_decisions": 102,
+          "inventory": "shared_proof_support/ENVIRONMENT.md"
+        },
+        "poseidon_lean_options": {
+          "maxRecDepth": 65536,
+          "maxHeartbeats": 0,
+          "tstack": 262144
+        }
       }
     }
   }
