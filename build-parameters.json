@@ -1012,7 +1012,7 @@
           },
           "crates/signal/patches/Nargo_patch.toml": {
             "sha256": "9147014839a2805868d01d202eddf849a6dc13eaea65d5e465f398fcb75c48ab",
-            "mode": "0o600"
+            "mode": "0o644"
           },
           "crates/signal/patches/src/main.diff": {
             "sha256": "dcfc02e1f0cacc56458cacce8d83bccfe6f09deae0973018abc20e477472b503",
@@ -1020,7 +1020,7 @@
           },
           "crates/signal/patches/src/main_patch.nr": {
             "sha256": "aede52c0166e447d1a700a8081f2f71895212b48addbc37a0c5dc85c1a29e42f",
-            "mode": "0o600"
+            "mode": "0o644"
           },
           "crates/signal/patches/src/utils.diff": {
             "sha256": "75da3114cd07dc67f9aab00a259030ca8893662c27301bf5b4e8da6772b63347",
@@ -1028,7 +1028,7 @@
           },
           "crates/signal/patches/src/utils_patch.nr": {
             "sha256": "46726a4bf314fbb4f2bfa90f984eb9ae31c0cd191a1d06a6e9e2fe3d312b4351",
-            "mode": "0o600"
+            "mode": "0o644"
           },
           "crates/signal/proofs/property_1/Assignments.lean": {
             "sha256": "faa89f2fe37b4d1447a1a674547669911d9e97e81ebaddb9583cc24e7dfc6921",
@@ -1164,7 +1164,7 @@
           },
           "crates/withdraw/patches/Nargo_patch.toml": {
             "sha256": "7fbe6852dbb1086c22ca1dbdf97dce85645d834720edbb2f0c5ac93b228df557",
-            "mode": "0o600"
+            "mode": "0o644"
           },
           "crates/withdraw/patches/src/main.diff": {
             "sha256": "79d184dd5732cef82903578652eae70810633e10af66ba429631fe32e630bc14",
@@ -1172,7 +1172,7 @@
           },
           "crates/withdraw/patches/src/main_patch.nr": {
             "sha256": "b52d371cccf3024122384d3f3729c53e67dc717c61eb42116a8c2e87e2b8114f",
-            "mode": "0o600"
+            "mode": "0o644"
           },
           "crates/withdraw/proofs/property_1/Assignments.lean": {
             "sha256": "996bce2cf98e77869aa801365157a0d96098ed3391b9c36a292ceb7abf963395",
@@ -1248,7 +1248,7 @@
           },
           "external/poseidon/patches/src/poseidon/mod_patch.nr": {
             "sha256": "8442491cd5a91b08f362d9f82b2a9d94c71a8c8102441b4e9d446a613611f8b3",
-            "mode": "0o600"
+            "mode": "0o644"
           },
           "external/poseidon/transpile_lampe/lakefile.toml": {
             "sha256": "dc692448ce0497af6b82e9c8ce4fac90e06c73439269528a950aec15e09e01e9",
