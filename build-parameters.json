@@ -807,10 +807,13 @@
           "P-shared.1": {
             "file_id": 7,
             "direction": "soundness",
-            "claim": "Full assignment soundness — R(x,w)\\Rightarrow S(x,w)",
+            "claim": "The full signal specification fails on an accepted counter outside its assigned slots. — R(x,w)\\Rightarrow S(x,w)",
             "theorem": "crates/signal/proofs/property_7/theorem_7.lean",
             "trust": "crates/signal/proofs/property_7/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "disproven",
+            "reason": "The full signal specification fails on an accepted counter outside its assigned slots.",
+            "declaration": "RLN.Signal.unsound",
+            "retained_premise": "RLN.Contracts"
           },
           "Q1.1": {
             "file_id": 8,
@@ -871,7 +874,10 @@
             "claim": "Full assignment completeness — S(x,w)\\Rightarrow R(x,w)",
             "theorem": "crates/signal/proofs/property_13/theorem_13.lean",
             "trust": "crates/signal/proofs/property_13/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified (logical assumptions)",
+            "reason": "Check the one-, two- and three-input Poseidon contracts.",
+            "declaration": "RLN.Signal.complete",
+            "premise": "RLN.Contracts"
           }
         },
         "withdraw": {
@@ -903,10 +909,13 @@
           "P-shared.1": {
             "file_id": 3,
             "direction": "soundness",
-            "claim": "Full assignment soundness — R(x,w)\\Rightarrow S(x,w)",
+            "claim": "The complete withdrawal specification fails on a public field outside the agent-selected recipient range. — R(x,w)\\Rightarrow S(x,w)",
             "theorem": "crates/withdraw/proofs/property_3/theorem_3.lean",
             "trust": "crates/withdraw/proofs/property_3/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "disproven",
+            "reason": "The complete withdrawal specification fails on a public field outside the agent-selected recipient range.",
+            "declaration": "RLN.Withdraw.unsound",
+            "retained_premise": "RLN.Contract1"
           },
           "Q1.1": {
             "file_id": 4,
@@ -935,39 +944,42 @@
             "claim": "Full assignment completeness — S(x,w)\\Rightarrow R(x,w)",
             "theorem": "crates/withdraw/proofs/property_6/theorem_6.lean",
             "trust": "crates/withdraw/proofs/property_6/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified (logical assumptions)",
+            "reason": "Check the one-input Poseidon contract.",
+            "declaration": "RLN.Withdraw.complete",
+            "premise": "RLN.Contract1"
           }
         }
       },
       "property_counts": {
         "signal": {
           "soundness": {
-            "pending": 1,
+            "pending": 0,
             "partially verified": 0,
             "verified (logical assumptions)": 3,
             "verified": 0,
-            "disproven": 3
+            "disproven": 4
           },
           "completeness": {
-            "pending": 1,
+            "pending": 0,
             "partially verified": 0,
-            "verified (logical assumptions)": 3,
+            "verified (logical assumptions)": 4,
             "verified": 2,
             "disproven": 0
           }
         },
         "withdraw": {
           "soundness": {
-            "pending": 1,
+            "pending": 0,
             "partially verified": 0,
             "verified (logical assumptions)": 1,
             "verified": 0,
-            "disproven": 1
+            "disproven": 2
           },
           "completeness": {
-            "pending": 1,
+            "pending": 0,
             "partially verified": 0,
-            "verified (logical assumptions)": 1,
+            "verified (logical assumptions)": 2,
             "verified": 1,
             "disproven": 0
           }
