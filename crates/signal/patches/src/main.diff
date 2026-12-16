@@ -1,0 +1,15 @@
+rln.nr Lampe patch file main.nr
+Original https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/signal/src/main.nr
+Lampe https://github.com/PlanetMacro/lampe/tree/f95ffc03fa5d01b148a14c1e3fa0e7897f8db9e4 | Noir https://github.com/noir-lang/noir/tree/74d6be658e1ad252f87943292ba09bdd4da80bd4 | Lean https://github.com/leanprover/lean4/tree/v4.29.1
+--- a/src/main.nr
++++ b/src/main.nr
+@@ -1,6 +1,8 @@
+ mod utils;
+ 
+-use std::hash::poseidon::bn254::{hash_1, hash_2, hash_3};
++// * reason: The pinned standard library moved Poseidon to a separate package.
++// equivalence argument: The referenced BN254 hash code and parameters agree with Noir 1fa0dd95.
++use poseidon::poseidon::bn254::{hash_1, hash_2, hash_3};
+ 
+ use utils::{compute_merkle_root, less_than};
+ 

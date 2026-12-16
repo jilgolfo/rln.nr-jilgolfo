@@ -1,0 +1,9 @@
+diff --git a/tooling/nargo_toml/src/git.rs b/tooling/nargo_toml/src/git.rs
+index 1413dced0..334e3609b 100644
+--- a/tooling/nargo_toml/src/git.rs
++++ b/tooling/nargo_toml/src/git.rs
+@@ -16,3 +16,3 @@ fn resolve_folder_name(base: &url::Url, tag: &str) -> String {
+ fn nargo_crates() -> PathBuf {
+-    dirs::home_dir().unwrap().join("nargo")
++    PathBuf::from(std::env::var_os("RLN_NARGO_CACHE").unwrap())
+ }

@@ -1,0 +1,11 @@
+[package]
+name = "signal"
+type = "bin"
+authors = ["Magamedrasul Ibragimov <curryrasul@gmail.com>"]
+
+# * reason: Resolve the legacy Poseidon imports.
+# equivalence argument: The package only adds a local dependency under this table.
+[dependencies]
+# * reason: The pinned frontend packages Poseidon separately.
+# equivalence argument: The pinned dependency contains the same BN254 permutation and constants.
+poseidon = { path = "../../external/poseidon" }
