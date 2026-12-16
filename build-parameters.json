@@ -777,7 +777,10 @@
             "claim": "Leaf and sixteen ordered node hashes — R(x,w)\\Rightarrow R_o=r_{16}",
             "theorem": "crates/signal/proofs/property_4/theorem_4.lean",
             "trust": "crates/signal/proofs/property_4/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified (logical assumptions)",
+            "reason": "Check the one-, two- and three-input Poseidon contracts.",
+            "declaration": "RLN.Signal.membership",
+            "premise": "RLN.Contracts"
           },
           "P4.1": {
             "file_id": 5,
@@ -785,7 +788,10 @@
             "claim": "Slope and share — R(x,w)\\Rightarrow Y=s+H_3(s,E,j)X",
             "theorem": "crates/signal/proofs/property_5/theorem_5.lean",
             "trust": "crates/signal/proofs/property_5/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified (logical assumptions)",
+            "reason": "Check the one-, two- and three-input Poseidon contracts.",
+            "declaration": "RLN.Signal.share",
+            "premise": "RLN.Contracts"
           },
           "P5.1": {
             "file_id": 6,
@@ -793,7 +799,10 @@
             "claim": "Nullifier — R(x,w)\\Rightarrow N=H_1(H_3(s,E,j))",
             "theorem": "crates/signal/proofs/property_6/theorem_6.lean",
             "trust": "crates/signal/proofs/property_6/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified (logical assumptions)",
+            "reason": "Check the one-, two- and three-input Poseidon contracts.",
+            "declaration": "RLN.Signal.nullifier",
+            "premise": "RLN.Contracts"
           },
           "P-shared.1": {
             "file_id": 7,
@@ -873,7 +882,10 @@
             "claim": "Commitment for every address — R(x,w)\\Rightarrow C=H_1(s)",
             "theorem": "crates/withdraw/proofs/property_2/theorem_2.lean",
             "trust": "crates/withdraw/proofs/property_2/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified (logical assumptions)",
+            "reason": "Check the one-input Poseidon contract.",
+            "declaration": "RLN.Withdraw.commitment",
+            "premise": "RLN.Contract1"
           },
           "P-shared.1": {
             "file_id": 3,
@@ -912,9 +924,9 @@
       "property_counts": {
         "signal": {
           "soundness": {
-            "pending": 4,
+            "pending": 1,
             "partially verified": 0,
-            "verified (logical assumptions)": 0,
+            "verified (logical assumptions)": 3,
             "verified": 0,
             "disproven": 3
           },
@@ -928,9 +940,9 @@
         },
         "withdraw": {
           "soundness": {
-            "pending": 2,
+            "pending": 1,
             "partially verified": 0,
-            "verified (logical assumptions)": 0,
+            "verified (logical assumptions)": 1,
             "verified": 0,
             "disproven": 1
           },
