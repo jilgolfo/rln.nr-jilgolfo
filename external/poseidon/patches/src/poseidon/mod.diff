@@ -1,0 +1,47 @@
+poseidon Lampe patch file mod.nr
+Original https://github.com/noir-lang/poseidon/blob/5be402ab30b42eca62634a60725cdb3ba55a2482/src/poseidon/mod.nr
+Lampe https://github.com/PlanetMacro/lampe/tree/f95ffc03fa5d01b148a14c1e3fa0e7897f8db9e4 | Noir https://github.com/noir-lang/noir/tree/74d6be658e1ad252f87943292ba09bdd4da80bd4 | Lean https://github.com/leanprover/lean4/tree/v4.29.1
+--- a/src/poseidon/mod.nr
++++ b/src/poseidon/mod.nr
+@@ -72,13 +72,17 @@
+     state = apply_matrix(presparse_mds, state);
+ 
+     for i in 0..T {
+-        std::as_witness(state[i]);
++        // * reason: Lampe has no execution rule for asWitness.
++        // equivalence argument: Preserve the indexed read. A fresh internal equality witness can take its value or be projected away.
++        let _ = state[i];
+     }
+ 
+     for _r in 0..rp {
+         state[0] = state[0].pow_32(alpha);
+         state[0] += round_constants[(rf / 2 + 1) as u32 * T + _r as u32];
+-        std::as_witness(state[0]);
++        // * reason: Lampe has no execution rule for asWitness.
++        // equivalence argument: Preserve the indexed read. A fresh internal equality witness can take its value or be projected away.
++        let _ = state[0];
+         {
+             let mut newState0 = 0;
+             for j in 0..T {
+@@ -91,7 +95,9 @@
+ 
+             if (_r & 1 == 0) {
+                 for k in 1..T {
+-                    std::as_witness(state[k]);
++                    // * reason: Lampe has no execution rule for asWitness.
++                    // equivalence argument: Preserve the indexed read. A fresh internal equality witness can take its value or be projected away.
++                    let _ = state[k];
+                 }
+             }
+         }
+@@ -139,7 +145,9 @@
+ 
+     for k in 0..msg.len() {
+         // Add current block to state
+-        state[capacity + i] += msg[k];
++        // * reason: The frontend also checks the unused sponge and requires a u32 index.
++        // equivalence argument: The fixed-arity RLN hashes call permute directly and never enter absorb.
++        state[(capacity + i) as u32] += msg[k];
+         i = i + 1;
+         // Enough to absorb
+         if i == rate {
