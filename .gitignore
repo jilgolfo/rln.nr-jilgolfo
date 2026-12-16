@@ -1,0 +1,45 @@
+# Private agent review workspaces, helpers and skills
+/.agent/
+**/helper/local/
+/noir-to-lean/
+skills/
+.agents/
+.codex/
+SKILL.md
+AGENT.md
+AGENTS.md
+AGENT.override.md
+AGENTS.override.md
+!/AGENTS.md
+
+# Lake downloads, compiled modules and native build products
+.lake
+lake-packages/
+**/transpile_*/build/
+**/proofs/**/build/
+*.olean
+*.olean.*
+*.ilean
+*.ilean.*
+*.ir
+*.ir.hash
+*.setup.json
+*.c.hash
+*.bc
+*.bc.hash
+*.o
+*.o.hash
+*.o.trace
+*.o.export
+*.o.export.hash
+*.o.export.trace
+*.a
+*.so
+*.dylib
+*.dll
+
+# Tool caches
+__pycache__/
+*.pyc
+.ruff_cache/
+.pytest_cache/

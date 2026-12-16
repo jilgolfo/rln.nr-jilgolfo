@@ -1,0 +1,52 @@
+{
+  "selected": "v001",
+  "versions": {
+    "v001": {
+      "project": "rln.nr",
+      "source": {
+        "repository": "https://github.com/jilgolfo/rln.nr-jilgolfo",
+        "branch": "main",
+        "commit": "f48fc4455a643ec4772fa8e41ae99582e41110cb"
+      },
+      "specification": {
+        "authority": "Owner-selected RLN documentation, including the linked formal specification",
+        "url": "https://rate-limiting-nullifier.github.io/rln-docs/rln.html",
+        "repository": "https://github.com/Rate-Limiting-Nullifier/rln-docs",
+        "pages_commit": "0001bfd5346b01974205e2fb30b0b2c2801a06f7",
+        "source_commit": "60f94e5e068073fac8c7e9b803680f34f737012a",
+        "chapter": "formal_spec.html"
+      },
+      "transpiler": {
+        "name": "Lampe",
+        "repository": "https://github.com/PlanetMacro/lampe",
+        "commit": "f95ffc03fa5d01b148a14c1e3fa0e7897f8db9e4",
+        "noir_commit": "74d6be658e1ad252f87943292ba09bdd4da80bd4",
+        "rust": "1.90.0",
+        "lean_toolchain": "leanprover/lean4:v4.29.1"
+      },
+      "workspace_adaptations": [],
+      "external_review_scope": [],
+      "fixed_assignments": {},
+      "entries": {
+        "signal": {
+          "package": "crates/signal",
+          "entry": "main",
+          "source": "crates/signal/src/main.nr",
+          "modules": ["crates/signal/src/utils.nr"],
+          "parameters": {"DEPTH": 16},
+          "overrides": {},
+          "manifest_dependencies": []
+        },
+        "withdraw": {
+          "package": "crates/withdraw",
+          "entry": "main",
+          "source": "crates/withdraw/src/main.nr",
+          "modules": [],
+          "parameters": {},
+          "overrides": {},
+          "manifest_dependencies": []
+        }
+      }
+    }
+  }
+}
