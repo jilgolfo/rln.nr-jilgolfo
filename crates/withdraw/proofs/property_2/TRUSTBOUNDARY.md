@@ -8,6 +8,8 @@ For every ABI assignment, soundness requires $`R(x,w)\Rightarrow C=H_1(s)`$.
 
 ## Checked declaration
 
+[Original entry](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/withdraw/src/main.nr#L3-L8) · [Generated main](../../transpile_lampe/withdraw-0.0.0/Extracted/Main.lean#L10)
+
 [`RLN.Withdraw.commitment`](theorem_2.lean#L9) · The premise is a successful generated call on arbitrary ABI fields.
 
 ## Case analysis
@@ -31,7 +33,7 @@ The [protocol checks](../../specification/SPECIFICATION.md#12-external-verificat
 
 - **Compiled decision procedures** · [unresolved]
 
-  The exact theorem imports 46 [BN254 certificate decisions](../../../../shared_proof_support/BN254.md) via the field and 102 [ECDSA decisions](../../../../shared_proof_support/ENVIRONMENT.md) via the generated environment. The [kernel check](../../../../shared_proof_support/helper/global/check.py) matched all 151 dependencies including the three standard assumptions below.
+  The kernel inventory of the linked proof includes 46 [BN254 certificate decisions](../../../../shared_proof_support/BN254.md) via the field and 102 [ECDSA decisions](../../../../shared_proof_support/ENVIRONMENT.md) via the generated environment. The [kernel check](../../../../shared_proof_support/helper/global/check.py) matched all 151 dependencies including the three standard assumptions below.
 
 - **Source and backend correspondence** · [unresolved]
 

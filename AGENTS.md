@@ -50,3 +50,5 @@ python3 shared_proof_support/helper/global/check.py
 ```
 
 The helper stores compiled modules and replay receipts under `.agent/v001/`. It reuses matching artifacts after checking transitive input hashes. See the [signal proof](crates/signal/proofs/satisfiability/theorem.lean) and [withdraw proof](crates/withdraw/proofs/satisfiability/theorem.lean).
+
+The [signal trust index](crates/signal/TRUSTBOUNDARY_INDEX.md) and [withdraw trust index](crates/withdraw/TRUSTBOUNDARY_INDEX.md) cover translation, execution and properties. The checked declarations and premises are recorded in [build parameters](build-parameters.json).

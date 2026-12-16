@@ -8,11 +8,13 @@ For every ABI assignment, soundness requires $`R(x,w)\Rightarrow R_o=r_{16}`$.
 
 ## Checked declaration
 
+[Original entry](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/signal/src/main.nr#L15-L42) · [Generated main](../../transpile_lampe/signal-0.0.0/Extracted/Main.lean#L12)
+
 [`RLN.Signal.membership`](theorem_4.lean#L8) · The premise is a successful generated call on arbitrary ABI fields.
 
 ## Case analysis
 
-The root is the ordered 16-level fold from the identity and rate commitments. [Loop invariant](../property_4/Path.lean#L47-L132) tracks the node in the mutable cell through all sixteen iterations. It handles arbitrary direction fields via equality to one.
+The root is the ordered 16-level fold from the identity and rate commitments. [Loop invariant](../property_4/Path.lean#L47-L131) tracks the node in the mutable cell through all sixteen iterations. It handles arbitrary direction fields via equality to one.
 
 | Part of the claim | State | Lean result | Circuit code | Enforced outside the circuit |
 | --- | --- | --- | --- | --- |
@@ -31,7 +33,7 @@ The [protocol checks](../../specification/SPECIFICATION.md#12-external-verificat
 
 - **Compiled decision procedures** · [unresolved]
 
-  The exact theorem imports 46 [BN254 certificate decisions](../../../../shared_proof_support/BN254.md) via the field and 102 [ECDSA decisions](../../../../shared_proof_support/ENVIRONMENT.md) via the generated environment. The [kernel check](../../../../shared_proof_support/helper/global/check.py) matched all 151 dependencies including the three standard assumptions below.
+  The kernel inventory of the linked proof includes 46 [BN254 certificate decisions](../../../../shared_proof_support/BN254.md) via the field and 102 [ECDSA decisions](../../../../shared_proof_support/ENVIRONMENT.md) via the generated environment. The [kernel check](../../../../shared_proof_support/helper/global/check.py) matched all 151 dependencies including the three standard assumptions below.
 
 - **Source and backend correspondence** · [unresolved]
 

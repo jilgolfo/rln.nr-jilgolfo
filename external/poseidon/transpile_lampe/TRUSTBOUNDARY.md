@@ -18,7 +18,7 @@ The agent review reproduced the generated files byte for byte. Lean 4.29.1 compi
 | Full and partial rounds, including matrix orientation | proof open | none | [Permutation](https://github.com/noir-lang/poseidon/blob/5be402ab30b42eca62634a60725cdb3ba55a2482/src/poseidon/mod.nr#L49-L125) | not needed |
 | Preservation of the three discarded hint operands | proof open | none | [Hint sites](https://github.com/noir-lang/poseidon/blob/5be402ab30b42eca62634a60725cdb3ba55a2482/src/poseidon/mod.nr#L73-L96) | not needed |
 
-The definitions typecheck. Successful execution requires a separate derivation from Lampe’s rules.
+[Execution proofs](../../../shared_proof_support/satisfiability/Hashes.lean) cover hash_1 in withdraw and hash_1, hash_2 and hash_3 in signal. They establish termination with a successful return for every argument vector in these environments. The mathematical value and heap contracts remain [explicit hypotheses](../../../shared_proof_support/Contracts.lean#L16-L25). The sponge, other widths and other callers have no execution claims.
 
 ## Circuit trust boundary
 

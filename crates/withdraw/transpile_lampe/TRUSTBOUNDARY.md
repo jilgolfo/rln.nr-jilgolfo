@@ -6,6 +6,8 @@ For R(x,w), x contains the public address and returned identity commitment, and 
 
 ## Checked declaration
 
+[Original main](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/withdraw/src/main.nr#L3-L8) · [Generated declaration](withdraw-0.0.0/Extracted/Main.lean#L10)
+
 The inspected [`withdraw-0.0.0::main`](withdraw-0.0.0/Extracted/Main.lean#L10-L16) constructs a singleton secret array and calls [`hash_1`](../../../external/poseidon/transpile_lampe/TRUSTBOUNDARY.md). Its [environment](withdraw-0.0.0/Extracted.lean) includes the external and standard library definitions.
 
 The agent review reproduced the generated files byte for byte. Lean 4.29.1 compiled the definitions. The agent review checked the named declarations and their environment with `Lean.collectAxioms`. This inventory credits no validation theorem.
@@ -14,10 +16,10 @@ The agent review reproduced the generated files byte for byte. Lean 4.29.1 compi
 
 | Part of the claim | State | Lean result | Circuit code | Enforced outside the circuit |
 | --- | --- | --- | --- | --- |
-| Commitment calculation | proof open | none | [Hash and return](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/withdraw/src/main.nr#L3-L8) | not needed |
+| Commitment calculation | proved | [Under hash contracts](../proofs/property_2/theorem_2.lean) | [Hash and return](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/withdraw/src/main.nr#L3-L8) | not needed |
 | Recipient authorization | not in the circuit | none | [Public address parameter](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/withdraw/src/main.nr#L3-L8) | none found |
 
-The definitions typecheck. Successful execution requires a separate derivation from Lampe’s rules.
+The [entry proof](../proofs/satisfiability/theorem.lean) establishes successful execution of the patched call. Separate [property reports](../TRUSTBOUNDARY_INDEX.md) identify conditional results, accepted violations and the limits of transfer to the original source.
 
 ## Circuit trust boundary
 

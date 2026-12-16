@@ -8,6 +8,8 @@ Recipient encoding must hold for every accepted assignment. $`R(x,w)\Rightarrow 
 
 ## Checked declaration
 
+[Original entry](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/withdraw/src/main.nr#L3-L8) · [Generated main](../../transpile_lampe/withdraw-0.0.0/Extracted/Main.lean#L10)
+
 [`RLN.Withdraw.recipient`](theorem_1.lean#L9) has no hypotheses. It exhibits a successful entry call with an assigned public result and a violation on the original supplied input.
 
 ## Case analysis
@@ -36,7 +38,7 @@ No recipient restriction follows. Every address field admits a successful return
 
 - **Compiled decision procedures** · [unresolved]
 
-  The exact theorem imports 46 [BN254 certificate decisions](../../../../shared_proof_support/BN254.md) via the field and 102 [ECDSA decisions](../../../../shared_proof_support/ENVIRONMENT.md) via the generated environment. The [kernel check](../../../../shared_proof_support/helper/global/check.py) matched all 151 dependencies including the three standard assumptions below.
+  The kernel inventory of the linked proof includes 46 [BN254 certificate decisions](../../../../shared_proof_support/BN254.md) via the field and 102 [ECDSA decisions](../../../../shared_proof_support/ENVIRONMENT.md) via the generated environment. The [kernel check](../../../../shared_proof_support/helper/global/check.py) matched all 151 dependencies including the three standard assumptions below.
 
 - **Source and backend correspondence** · [unresolved]
 

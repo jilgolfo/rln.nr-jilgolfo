@@ -6,6 +6,8 @@ For R(x,w), the public assignment x includes the signal hash, external nullifier
 
 ## Checked declaration
 
+[Original main](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/signal/src/main.nr#L15-L42) · [Generated declaration](signal-0.0.0/Extracted/Main.lean#L12)
+
 The inspected definitions are [`signal-0.0.0::main` and `DEPTH`](signal-0.0.0/Extracted/Main.lean#L10-L25), [`compute_merkle_root` and `less_than`](signal-0.0.0/Extracted/Utils.lean#L10-L28) and [the generated environment](signal-0.0.0/Extracted.lean). The entry calls the [shared Poseidon functions](../../../external/poseidon/transpile_lampe/TRUSTBOUNDARY.md) with one, two and three inputs.
 
 The agent review reproduced the generated files byte for byte. Lean 4.29.1 compiled the definitions. The agent review checked the named declarations and their environment with `Lean.collectAxioms`. This inventory credits no validation theorem.
@@ -14,13 +16,13 @@ The agent review reproduced the generated files byte for byte. Lean 4.29.1 compi
 
 | Part of the claim | State | Lean result | Circuit code | Enforced outside the circuit |
 | --- | --- | --- | --- | --- |
-| Secret and limit feed the leaf, followed by 16 ordered hash steps | proof open | none | [Leaf](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/signal/src/main.nr#L24-L29) · [Path](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/signal/src/utils.nr#L5-L17) | Registry must recognize the returned root |
-| Each direction belongs to the binary domain | not in the circuit | none | [Equality to one selects the branch](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/signal/src/utils.nr#L9-L13) | none found |
-| Unsigned comparison of the two converted values | proof open | none | [Call](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/signal/src/main.nr#L31-L32) · [Casts and assertion](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/signal/src/utils.nr#L19-L24) | not needed |
-| Original field operands are each representable in 32 bits | not in the circuit | none | [Inputs](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/signal/src/main.nr#L15-L22) · [Casts](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/signal/src/utils.nr#L19-L24) | none found |
-| Share and nullifier use the same coefficient | proof open | none | [Return path](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/signal/src/main.nr#L34-L41) | not needed |
+| Secret and limit feed the leaf, followed by 16 ordered hash steps | proved | [Under hash contracts](../proofs/property_4/theorem_4.lean) | [Leaf](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/signal/src/main.nr#L24-L29) · [Path](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/signal/src/utils.nr#L5-L17) | Registry must recognize the returned root |
+| Each direction belongs to the binary domain | not in the circuit | [Direction example](../proofs/property_3/theorem_3.lean) | [Equality to one selects the branch](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/signal/src/utils.nr#L9-L13) | none found |
+| Unsigned comparison of the two converted values | proved | [Under hash contracts](../proofs/property_4/Binding.lean) | [Call](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/signal/src/main.nr#L31-L32) · [Casts and assertion](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/signal/src/utils.nr#L19-L24) | not needed |
+| Original field operands are each representable in 32 bits | not in the circuit | [Counter](../proofs/property_1/theorem_1.lean) · [Limit](../proofs/property_2/theorem_2.lean) | [Inputs](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/signal/src/main.nr#L15-L22) · [Casts](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/signal/src/utils.nr#L19-L24) | none found |
+| Share and nullifier use the same coefficient | proved | [Under hash contracts](../proofs/property_7/theorem_7.lean) | [Return path](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/signal/src/main.nr#L34-L41) | not needed |
 
-The definitions typecheck. Successful execution requires a separate derivation from Lampe’s rules.
+The [entry proof](../proofs/satisfiability/theorem.lean) establishes successful execution of the patched call. Separate [property reports](../TRUSTBOUNDARY_INDEX.md) identify conditional results, accepted violations and the limits of transfer to the original source.
 
 ## Circuit trust boundary
 

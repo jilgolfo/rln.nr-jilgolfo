@@ -8,9 +8,13 @@ For every ABI assignment, soundness requires $`R(x,w)\Rightarrow S(x,w)`$.
 
 ## Checked declaration
 
+[Original entry](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/withdraw/src/main.nr#L3-L8) · [Generated main](../../transpile_lampe/withdraw-0.0.0/Extracted/Main.lean#L10)
+
 [`RLN.Withdraw.unsound`](theorem_3.lean#L10) · The refutation holds for every candidate reference hash. Only the surviving guarantee uses the library premise.
 
 ## Case analysis
+
+The entry omits a 160-bit check on the public recipient. It accepts a field outside the [D2 encoding](../../specification/SPECIFICATION.md#p-1).
 
 The complete withdrawal specification fails on a public field outside the agent-selected recipient range. [Recipient refutation](../property_1/theorem_1.lean#L9) contradicts D2. The [remaining composition](theorem_3.lean#L16) still establishes the secret-only commitment under the hash contract.
 
@@ -33,7 +37,7 @@ The [protocol checks](../../specification/SPECIFICATION.md#12-external-verificat
 
 - **Compiled decision procedures** · [unresolved]
 
-  The exact theorem imports 46 [BN254 certificate decisions](../../../../shared_proof_support/BN254.md) via the field and 102 [ECDSA decisions](../../../../shared_proof_support/ENVIRONMENT.md) via the generated environment. The [kernel check](../../../../shared_proof_support/helper/global/check.py) matched all 151 dependencies including the three standard assumptions below.
+  The kernel inventory of the linked proof includes 46 [BN254 certificate decisions](../../../../shared_proof_support/BN254.md) via the field and 102 [ECDSA decisions](../../../../shared_proof_support/ENVIRONMENT.md) via the generated environment. The [kernel check](../../../../shared_proof_support/helper/global/check.py) matched all 151 dependencies including the three standard assumptions below.
 
 - **Source and backend correspondence** · [unresolved]
 

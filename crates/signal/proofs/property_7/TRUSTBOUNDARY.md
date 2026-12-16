@@ -8,9 +8,13 @@ For every ABI assignment, soundness requires $`R(x,w)\Rightarrow S(x,w)`$.
 
 ## Checked declaration
 
+[Original entry](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/signal/src/main.nr#L15-L42) · [Generated main](../../transpile_lampe/signal-0.0.0/Extracted/Main.lean#L12)
+
 [`RLN.Signal.unsound`](theorem_7.lean#L8) · The refutation holds for every candidate reference hash. Only the surviving guarantee uses the library premise.
 
 ## Case analysis
+
+The entry omits full-width counter order and limit bounds and a binary check on the supplied path. A prover can choose out-of-range fields. See [the intended clauses](../../specification/SPECIFICATION.md#p-1).
 
 The full signal specification fails on an accepted counter outside its assigned slots. [Counter refutation](../property_1/theorem_1.lean#L9) contradicts the first conjunct. [Retained composition](theorem_7.lean#L16) still establishes a positive limit, order for representable IDs and all three output equations under the hash contracts.
 
@@ -33,7 +37,7 @@ The [protocol checks](../../specification/SPECIFICATION.md#12-external-verificat
 
 - **Compiled decision procedures** · [unresolved]
 
-  The exact theorem imports 46 [BN254 certificate decisions](../../../../shared_proof_support/BN254.md) via the field and 102 [ECDSA decisions](../../../../shared_proof_support/ENVIRONMENT.md) via the generated environment. The [kernel check](../../../../shared_proof_support/helper/global/check.py) matched all 151 dependencies including the three standard assumptions below.
+  The kernel inventory of the linked proof includes 46 [BN254 certificate decisions](../../../../shared_proof_support/BN254.md) via the field and 102 [ECDSA decisions](../../../../shared_proof_support/ENVIRONMENT.md) via the generated environment. The [kernel check](../../../../shared_proof_support/helper/global/check.py) matched all 151 dependencies including the three standard assumptions below.
 
 - **Source and backend correspondence** · [unresolved]
 
