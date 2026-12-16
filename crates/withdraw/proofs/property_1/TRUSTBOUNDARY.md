@@ -23,6 +23,8 @@ The [original entry](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a
 
 The [shared hash adaptation](../../../../external/poseidon/transpile_lampe/TRUSTBOUNDARY.md) preserves the input bindings. The [runtime cache patch](../../../../shared_proof_support/helper/global/nargo-cache.diff) selects a filesystem path. Neither introduces the missing guard. This refutation is at assignment scope in the patched Lampe model. The protocol may independently reject the public data.
 
+No recipient restriction follows. Every address field admits a successful return. [All addresses](Assignments.lean#L9)
+
 ## Circuit trust boundary
 
 - **Use outside the entry** · [unresolved]

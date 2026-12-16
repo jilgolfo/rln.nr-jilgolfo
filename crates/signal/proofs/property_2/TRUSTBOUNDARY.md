@@ -23,7 +23,13 @@ Both [original helpers](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc44
 
 The [shared hash adaptation](../../../../external/poseidon/transpile_lampe/TRUSTBOUNDARY.md) preserves the input bindings. The [runtime cache patch](../../../../shared_proof_support/helper/global/nargo-cache.diff) selects a filesystem path. Neither introduces the missing guard. This refutation is at assignment scope in the patched Lampe model. The protocol may independently reject the public data.
 
+The original limit is positive. [Conditional result](../property_4/Residual.lean#L7)
+
 ## Circuit trust boundary
+
+- **Poseidon contract for the retained guarantee** · [unresolved]
+
+  The [hash hypothesis](../../../../shared_proof_support/Contracts.lean#L16-L25) requires each successful library result to agree with [§3.2](../../specification/SPECIFICATION.md#32-poseidon) while preserving caller values. Only the retained guarantee uses this hypothesis. The accepted violation is unconditional.
 
 - **Use outside the entry** · [unresolved]
 
