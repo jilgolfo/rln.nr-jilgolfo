@@ -33,6 +33,8 @@ An agent wrote this record. No person confirmed a decision unless its row says s
 
 ## 3. Left out of the ideal specification
 
+[Honest assignment check](../proofs/property_1/Assignments.lean) · The zero counter is below the limit of one, both values fit 32 bits and all sixteen supplied directions are zero. The formal range permits zero. D2 applies the width to the supplied values before any cast.
+
 None.
 
 ## 4. Corrections of this specification

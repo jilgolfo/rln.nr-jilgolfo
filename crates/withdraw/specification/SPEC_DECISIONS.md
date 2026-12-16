@@ -28,6 +28,8 @@ An agent wrote this record. No person confirmed a decision unless its row says s
 
 ## 3. Left out of the ideal specification
 
+[Honest assignment check](../proofs/property_1/Assignments.lean) · The zero recipient in the existence proof fits 160 bits. The [Ethereum address format](https://ethereum.org/en/developers/docs/accounts/) motivates D2. The owner specifies a field denoting an address and leaves the component responsible for canonical encoding open.
+
 None.
 
 ## 4. Corrections of this specification
