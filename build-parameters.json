@@ -463,6 +463,198 @@
           "crates/withdraw/proofs/satisfiability/Withdraw.lean": "a38dcc0ac62618f28a3ac8f236b14d15204e8187b82cce5d990a89cb8bafc87a",
           "crates/withdraw/proofs/satisfiability/theorem.lean": "30d9959ba3ca9836623e81ba98293d8769640cd0fcdc9bc7bf72ce551802ab49"
         }
+      },
+      "properties": {
+        "signal": {
+          "P1.1": {
+            "file_id": 1,
+            "direction": "soundness",
+            "claim": "Counter order — R(x,w)\\Rightarrow [j]\\lt[L]",
+            "theorem": "crates/signal/proofs/property_1/theorem_1.lean",
+            "trust": "crates/signal/proofs/property_1/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "P1.2": {
+            "file_id": 2,
+            "direction": "soundness",
+            "claim": "Limit width — R(x,w)\\Rightarrow [L]\\lt2^{32}",
+            "theorem": "crates/signal/proofs/property_2/theorem_2.lean",
+            "trust": "crates/signal/proofs/property_2/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "P2.1": {
+            "file_id": 3,
+            "direction": "soundness",
+            "claim": "Direction encoding — R(x,w)\\Rightarrow \\forall i\\lt16,\\ b_i\\in\\{0,1\\}",
+            "theorem": "crates/signal/proofs/property_3/theorem_3.lean",
+            "trust": "crates/signal/proofs/property_3/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "P3.1": {
+            "file_id": 4,
+            "direction": "soundness",
+            "claim": "Leaf and sixteen ordered node hashes — R(x,w)\\Rightarrow R_o=r_{16}",
+            "theorem": "crates/signal/proofs/property_4/theorem_4.lean",
+            "trust": "crates/signal/proofs/property_4/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "P4.1": {
+            "file_id": 5,
+            "direction": "soundness",
+            "claim": "Slope and share — R(x,w)\\Rightarrow Y=s+H_3(s,E,j)X",
+            "theorem": "crates/signal/proofs/property_5/theorem_5.lean",
+            "trust": "crates/signal/proofs/property_5/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "P5.1": {
+            "file_id": 6,
+            "direction": "soundness",
+            "claim": "Nullifier — R(x,w)\\Rightarrow N=H_1(H_3(s,E,j))",
+            "theorem": "crates/signal/proofs/property_6/theorem_6.lean",
+            "trust": "crates/signal/proofs/property_6/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "P-shared.1": {
+            "file_id": 7,
+            "direction": "soundness",
+            "claim": "Full assignment soundness — R(x,w)\\Rightarrow S(x,w)",
+            "theorem": "crates/signal/proofs/property_7/theorem_7.lean",
+            "trust": "crates/signal/proofs/property_7/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "Q1.1": {
+            "file_id": 8,
+            "direction": "completeness",
+            "claim": "Exact comparison — S(x,w)\\Rightarrow \\exists t,\\ j_t=[j]\\lt L_t=[L]",
+            "theorem": "crates/signal/proofs/property_8/theorem_8.lean",
+            "trust": "crates/signal/proofs/property_8/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "Q2.1": {
+            "file_id": 9,
+            "direction": "completeness",
+            "claim": "Exact selectors — S(x,w)\\Rightarrow \\exists t,\\ \\forall i\\lt16,\\ d_{t,i}=[b_i]",
+            "theorem": "crates/signal/proofs/property_9/theorem_9.lean",
+            "trust": "crates/signal/proofs/property_9/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "Q3.1": {
+            "file_id": 10,
+            "direction": "completeness",
+            "claim": "Leaf and node calls — S(x,w)\\Rightarrow \\exists t,\\ c_t=c,\\ \\forall i\\le16,\\ r_{t,i}=r_i,\\ R_o=r_{t,16}",
+            "theorem": "crates/signal/proofs/property_10/theorem_10.lean",
+            "trust": "crates/signal/proofs/property_10/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "Q4.1": {
+            "file_id": 11,
+            "direction": "completeness",
+            "claim": "Slope call and share — S(x,w)\\Rightarrow \\exists t,\\ a_t=H_3(s,E,j),\\ Y=s+a_tX",
+            "theorem": "crates/signal/proofs/property_11/theorem_11.lean",
+            "trust": "crates/signal/proofs/property_11/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "Q5.1": {
+            "file_id": 12,
+            "direction": "completeness",
+            "claim": "Hash the same slope — S(x,w)\\Rightarrow \\exists t,\\ a_t=a,\\ N=H_1(a_t)",
+            "theorem": "crates/signal/proofs/property_12/theorem_12.lean",
+            "trust": "crates/signal/proofs/property_12/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "Q-shared.1": {
+            "file_id": 13,
+            "direction": "completeness",
+            "claim": "Full assignment completeness — S(x,w)\\Rightarrow R(x,w)",
+            "theorem": "crates/signal/proofs/property_13/theorem_13.lean",
+            "trust": "crates/signal/proofs/property_13/TRUSTBOUNDARY.md",
+            "status": "pending"
+          }
+        },
+        "withdraw": {
+          "P1.1": {
+            "file_id": 1,
+            "direction": "soundness",
+            "claim": "Recipient encoding — R(x,w)\\Rightarrow [A]\\lt2^{160}",
+            "theorem": "crates/withdraw/proofs/property_1/theorem_1.lean",
+            "trust": "crates/withdraw/proofs/property_1/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "P2.1": {
+            "file_id": 2,
+            "direction": "soundness",
+            "claim": "Commitment for every address — R(x,w)\\Rightarrow C=H_1(s)",
+            "theorem": "crates/withdraw/proofs/property_2/theorem_2.lean",
+            "trust": "crates/withdraw/proofs/property_2/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "P-shared.1": {
+            "file_id": 3,
+            "direction": "soundness",
+            "claim": "Full assignment soundness — R(x,w)\\Rightarrow S(x,w)",
+            "theorem": "crates/withdraw/proofs/property_3/theorem_3.lean",
+            "trust": "crates/withdraw/proofs/property_3/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "Q1.1": {
+            "file_id": 4,
+            "direction": "completeness",
+            "claim": "Supply the canonical address — S(x,w)\\Rightarrow \\exists t,\\ A_t=A,\\ [A_t]\\lt2^{160}",
+            "theorem": "crates/withdraw/proofs/property_4/theorem_4.lean",
+            "trust": "crates/withdraw/proofs/property_4/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "Q2.1": {
+            "file_id": 5,
+            "direction": "completeness",
+            "claim": "Compute the commitment — S(x,w)\\Rightarrow \\exists t,\\ c_t=H_1(s)=C",
+            "theorem": "crates/withdraw/proofs/property_5/theorem_5.lean",
+            "trust": "crates/withdraw/proofs/property_5/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "Q-shared.1": {
+            "file_id": 6,
+            "direction": "completeness",
+            "claim": "Full assignment completeness — S(x,w)\\Rightarrow R(x,w)",
+            "theorem": "crates/withdraw/proofs/property_6/theorem_6.lean",
+            "trust": "crates/withdraw/proofs/property_6/TRUSTBOUNDARY.md",
+            "status": "pending"
+          }
+        }
+      },
+      "property_counts": {
+        "signal": {
+          "soundness": {
+            "pending": 7,
+            "partially verified": 0,
+            "verified (logical assumptions)": 0,
+            "verified": 0,
+            "disproven": 0
+          },
+          "completeness": {
+            "pending": 6,
+            "partially verified": 0,
+            "verified (logical assumptions)": 0,
+            "verified": 0,
+            "disproven": 0
+          }
+        },
+        "withdraw": {
+          "soundness": {
+            "pending": 3,
+            "partially verified": 0,
+            "verified (logical assumptions)": 0,
+            "verified": 0,
+            "disproven": 0
+          },
+          "completeness": {
+            "pending": 3,
+            "partially verified": 0,
+            "verified (logical assumptions)": 0,
+            "verified": 0,
+            "disproven": 0
+          }
+        }
       }
     }
   }
