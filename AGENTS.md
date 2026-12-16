@@ -23,6 +23,8 @@ The [build record](build-parameters.json) pins the tools and dependencies. The [
 
 The [replay helper](shared_proof_support/helper/global/extract.py) checks the selected Lampe and Poseidon commits and builds the locked extractor. It applies the [Nargo cache patch](shared_proof_support/helper/global/nargo-cache.diff) in a private Cargo tree to keep the dependency lock under `.agent/v001/`. The only Rust change selects the directory for the cache. Fresh checkouts require access to GitHub and crates.io. The Lean build also uses the Mathlib cache.
 
+Check availability and compare the installed versions with those pins before replay. If a required tool is missing or mismatched, identify the needed version and its installation or selection command before continuing.
+
 ## Replay
 
 From the checkout root, regenerate both entries and the shared external dependency with
@@ -52,3 +54,13 @@ python3 shared_proof_support/helper/global/check.py
 The helper stores compiled modules and replay receipts under `.agent/v001/`. It reuses matching artifacts after checking transitive input hashes. See the [signal proof](crates/signal/proofs/satisfiability/theorem.lean) and [withdraw proof](crates/withdraw/proofs/satisfiability/theorem.lean).
 
 The [signal trust index](crates/signal/TRUSTBOUNDARY_INDEX.md) and [withdraw trust index](crates/withdraw/TRUSTBOUNDARY_INDEX.md) cover translation, execution and properties. The checked declarations and premises are recorded in [build parameters](build-parameters.json).
+
+To recheck the first signal refutation after building its imports, run
+
+```sh
+LEAN_PATH="$PWD/.agent/v001/build/proofs:$(lake env printenv LEAN_PATH)" lean --tstack=131072 crates/signal/proofs/property_1/theorem_1.lean
+```
+
+Expect 13 matching files for Poseidon, seven for signal and six for withdraw. The release includes 45 proof modules with 156 named theorems, including two separate satisfiability theorems. The kernel check prints `151 kernel assumptions matched` for each of 27 credited roots. The translation inventory covers 24 declarations. Use each row ID to find the theorem and hypotheses in its trust report. The scoped command above checks the signal counter example after the dependencies have been built.
+
+Use the scoped command for the proof under review. Reserve the clean full replay for final verification. The nine pinned Lake dependencies can reuse matching builds. On a new machine with empty dependency caches, after extraction with `--extract-only`, run `lake exe cache get` to restore Mathlib before compiling the translations. All prerequisites and generated inputs are pinned or tracked.

@@ -1,6 +1,6 @@
-# {{Component name}}
+# Noir circuits
 
-## {{Project name}}
+## rln.nr
 
 ## Table of Contents
 
@@ -15,46 +15,47 @@
 - [Formal Verification](#formal-verification)
   - [Regeneration](#regeneration)
   - [Circuits](#circuits)
-    - [{{Circuit name}}](#{{circuit-heading-fragment}})
+    - [signal](#signal)
+    - [withdraw](#withdraw)
 - [Our Methodology](#our-methodology)
 
 # Overview
 
 ## Background
 
-{{In one short paragraph, explain in plain language what the protocol does for its users.}}
+Rate-Limiting Nullifier lets members send messages anonymously within a quota. It links repeated use of a slot to shares of the same secret and supports withdrawal of the registered stake.
 
-{{Briefly describe the formal verification work performed and what the proofs checked. Attribute the work to the team identified in the project record.}}
+This agent review checked the two generated Lampe calls in Lean, including their input checks, hash calls and assigned outputs. No human review is implied.
 
-In this branch of {{Project name}}, we aim to prove soundness and completeness for the circuits in scope. {{If the project owner supplied a formal specification, link it and state that both claims are derived from it. Otherwise state that we automatically generated the circuit specifications and defined both claims relative to them.}}
+In this branch of rln.nr, we aim to prove soundness and completeness for the circuits in scope. Both claims derive from the [owner-selected RLN specification](https://github.com/Rate-Limiting-Nullifier/rln-docs/blob/60f94e5e068073fac8c7e9b803680f34f737012a/src/formal_spec.md) and the interpretations recorded per entry.
 
 # Coverage
 
 ## Target Code and Revision
 
-{{Briefly describe the formal verification work and the code it covered.}}
+The checks concern complete assignments to the two Noir binaries on the pinned main revision, with the compatibility patches in each package.
 
 The following components were in scope.
 
-- [{{In-scope repository or component}}]({{commit-pinned-component-url}})
-
-<!-- List documented exclusions only. Identify the source revision and the tested formalization revision by role, even when they coincide. -->
+- [Signal and its helpers](https://github.com/jilgolfo/rln.nr-jilgolfo/tree/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/signal)
+- [Withdraw](https://github.com/jilgolfo/rln.nr-jilgolfo/tree/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/withdraw)
 
 The following components were outside the formal verification scope.
 
-- [{{Excluded component}}]({{commit-pinned-exclusion-url}})
+- [Registry and deployed verifier](https://github.com/Rate-Limiting-Nullifier/rln-docs/blob/60f94e5e068073fac8c7e9b803680f34f737012a/src/smart_contract.md#L3-L13)
+- Independent review of dependencies and production proving systems
 
 The initial review used the following source revisions.
 
-- {{Source repository or snapshot}} — [`{{source revision}}`]({{commit-pinned-source-url}})
+- rln.nr-jilgolfo — [`f48fc4455a643ec4772fa8e41ae99582e41110cb`](https://github.com/jilgolfo/rln.nr-jilgolfo/tree/f48fc4455a643ec4772fa8e41ae99582e41110cb)
 
 The verification used the following revisions.
 
-- {{Tested code or formalization}} — `{{verification revision}}` ([verification record]({{verification-record-url}}))
+- Patched translations and proofs — `5c2c96df6487e99af46c66d8c15a1b39b241eff5` ([verification record](build-parameters.json))
 
 The review used the following repository clone.
 
-- [{{Audit clone name}}]({{audit-clone-url}})
+- [rln.nr-jilgolfo](https://github.com/jilgolfo/rln.nr-jilgolfo/tree/f48fc4455a643ec4772fa8e41ae99582e41110cb)
 
 All file references in this document use Unix-style paths relative to the project’s root directory. Third-party code and dependencies are outside the review scope except where explicitly included.
 
@@ -62,46 +63,61 @@ All file references in this document use Unix-style paths relative to the projec
 
 The following project documentation was available to the review team.
 
-- [{{Project document title}}]({{document-url}})
+- [Project description](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/README.md#L9-L13)
 
 This repository also references the following sources.
 
-- [{{Cited document or verification record}}]({{citation-url}})
+- [RLN formal specification](https://github.com/Rate-Limiting-Nullifier/rln-docs/blob/60f94e5e068073fac8c7e9b803680f34f737012a/src/formal_spec.md)
+- [RLN in detail](https://github.com/Rate-Limiting-Nullifier/rln-docs/blob/60f94e5e068073fac8c7e9b803680f34f737012a/src/rln_in_details.md)
+- [Build record](build-parameters.json)
 
 ## Circuit List
 
-<!-- Give each reviewed entry point its own row and pinned source link. -->
-
 | Circuit | Pinned source entry |
 | --- | --- |
-| [{{Circuit name}} ({{entry point}})](#circuit-{{entry-id}}) | [`{{source file}}`]({{commit-pinned-entry-url}}) |
+| [signal (main)](#circuit-signal-main) | [`crates/signal/src/main.nr`](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/signal/src/main.nr#L15-L42) |
+| [withdraw (main)](#circuit-withdraw-main) | [`crates/withdraw/src/main.nr`](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/withdraw/src/main.nr#L3-L8) |
 
 ## Status
 
-<!-- If source review found a missing constraint, open this section with the exact operand, missing check, promised requirement and supported effect. Cite the requirement and code. Name the affected entry only when its caller and constraint path have been checked. Follow with what Lean proved under which hypotheses or at which helper, and whether the original entry claim is proved, open or formally refuted at that scope. -->
+[Signal](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/signal/src/main.nr#L15-L42) compares only the low 32 bits of the counter and limit. The [formal range](https://github.com/Rate-Limiting-Nullifier/rln-docs/blob/60f94e5e068073fac8c7e9b803680f34f737012a/src/formal_spec.md#L41-L57) applies to both original numbers. Lean checked acceptance of [counter 2³² with limit one](crates/signal/proofs/property_1/TRUSTBOUNDARY.md#case-analysis) and [limit 2³² + 1 with counter zero](crates/signal/proofs/property_2/TRUSTBOUNDARY.md#case-analysis). The [helper](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/signal/src/utils.nr#L5-L24) also checks equality to one without enforcing [binary directions](https://github.com/Rate-Limiting-Nullifier/rln-docs/blob/60f94e5e068073fac8c7e9b803680f34f737012a/src/formal_spec.md#L29-L32). [All directions set to two](crates/signal/proofs/property_3/TRUSTBOUNDARY.md#case-analysis) select the zero order.
 
-{{State whether the client supplied the formal specification, the review team derived it, or both contributed. Identify the source material.}}
+[Withdraw](https://github.com/jilgolfo/rln.nr-jilgolfo/blob/f48fc4455a643ec4772fa8e41ae99582e41110cb/crates/withdraw/src/main.nr#L3-L8) accepts [recipient 2¹⁶⁰](crates/withdraw/proofs/property_1/TRUSTBOUNDARY.md#case-analysis). The [owner’s withdrawal clause](https://github.com/Rate-Limiting-Nullifier/rln-docs/blob/60f94e5e068073fac8c7e9b803680f34f737012a/src/formal_spec.md#L99-L110) describes a field denoting an Ethereum recipient. Requiring the circuit to enforce a canonical 160-bit address is an agent modeling assumption. The commitment uses only the secret. Payment authorization and public input binding require separate verifier checks.
 
-{{Give the number of gap decisions for each circuit and the number with human review pending. List each clause left out of the ideal specification in one sentence that says what an attacker is free to do, and link its row in the specification decisions.}}
+All four examples are successful patched Lampe calls with the original supplied fields and a matching output. The examples require no hash correspondence hypothesis. They establish assignment-level discrepancies. They do not show acceptance by a deployed verifier or unauthorized payment.
 
-{{State the build result and the scope of the separate satisfiability checks. Count each proposition row under its direction. State whether the full soundness and completeness implications were proved.}}
+The owner selected the RLN documentation. The agent derived the ABI specifications and made [four signal decisions](crates/signal/specification/SPEC_DECISIONS.md#2-gap-decisions) and [three withdrawal decisions](crates/withdraw/specification/SPEC_DECISIONS.md#2-gap-decisions). All seven await human review.
+
+- [Signal W1](crates/signal/specification/SPEC_DECISIONS.md#3-left-out-of-the-ideal-specification) allows an ID above the limit when its low word passes.
+- [Signal W2](crates/signal/specification/SPEC_DECISIONS.md#3-left-out-of-the-ideal-specification) allows a high limit whose comparison uses only its low word.
+- [Signal W3](crates/signal/specification/SPEC_DECISIONS.md#3-left-out-of-the-ideal-specification) allows nonbinary paths.
+- [Withdraw W1](crates/withdraw/specification/SPEC_DECISIONS.md#3-left-out-of-the-ideal-specification) permits any public field as a recipient.
+
+The clean build passed. Both entries have independent existence proofs. Counts exclude those proofs and include the whole-entry rows.
 
 | Proposition status | Soundness rows | Completeness rows |
 | --- | ---: | ---: |
-| Verified | {{count}} | {{count}} |
-| Verified under logical assumptions | {{count}} | {{count}} |
-| Partially verified | {{count}} | {{count}} |
-| Pending without a checked result | {{count}} | {{count}} |
-| Disproved in the current tables | {{count}} | {{count}} |
-| **Total** | **{{soundness total}}** | **{{completeness total}}** |
+| Verified | 0 | 3 |
+| Verified under logical assumptions | 4 | 6 |
+| Partially verified | 0 | 0 |
+| Pending without a checked result | 0 | 0 |
+| Disproved in the current tables | 6 | 0 |
+| **Total** | **10** | **9** |
 
-{{Explain the conditions on verified results and the remaining gaps or refutations. Link the relevant propositions or trust boundaries.}}
+**Signal.** [Assignment soundness](crates/signal/proofs/property_7/TRUSTBOUNDARY.md#case-analysis) is refuted. Under the Poseidon contracts, the assigned share, folded root and nullifier follow from acceptance, as do a positive limit and strict order for representable counters. [Assignment completeness](crates/signal/proofs/property_13/TRUSTBOUNDARY.md#case-analysis) holds for every ideal assignment under those contracts.
+
+**Withdraw.** [Assignment soundness](crates/withdraw/proofs/property_3/TRUSTBOUNDARY.md#case-analysis) is refuted under the agent’s 160-bit address interpretation. Under the Poseidon contracts, the registered commitment follows for every address field. [Assignment completeness](crates/withdraw/proofs/property_6/TRUSTBOUNDARY.md#case-analysis) holds for every ideal assignment under those contracts.
+
+The [Poseidon hypotheses](shared_proof_support/Contracts.lean#L16-L25) require the generated library to agree with the specified field permutation and preserve live caller values. The proof checks successful execution of the hash functions. Their mathematical correspondence remains an assumption. The proof roots also depend on [BN254 native decisions](shared_proof_support/BN254.md), [imported ECDSA decisions](shared_proof_support/ENVIRONMENT.md) and three standard Lean assumptions. Source and backend correspondence remain outside the Lean theorems.
 
 ## Dependencies
 
 | Dependency | Pinned source |
 | --- | --- |
-| {{Dependency name}} | [`{{revision}}`]({{dependency-source-url}}) |
+| Lampe | [`f95ffc03fa5d01b148a14c1e3fa0e7897f8db9e4`](https://github.com/PlanetMacro/lampe/tree/f95ffc03fa5d01b148a14c1e3fa0e7897f8db9e4) |
+| Noir | [`74d6be658e1ad252f87943292ba09bdd4da80bd4`](https://github.com/noir-lang/noir/tree/74d6be658e1ad252f87943292ba09bdd4da80bd4) |
+| Poseidon | [`5be402ab30b42eca62634a60725cdb3ba55a2482`](https://github.com/noir-lang/poseidon/tree/5be402ab30b42eca62634a60725cdb3ba55a2482) |
+| Lean 4.29.1 and Lake dependencies | [Toolchain](lean-toolchain) · [Manifest](lake-manifest.json) |
 
 # Formal Verification
 
@@ -111,39 +127,50 @@ To rerun the build with an AI agent, open the checkout and ask the agent to foll
 
 To run the checks yourself, start at the root of a clean checkout of the revision of this agent review and check your tool versions and build parameters against the [prerequisites](AGENTS.md#prerequisites) and [build record](build-parameters.json).
 
-<!-- Replace the command placeholders with the tested commands and required arguments from AGENTS.md. For a source-only revision, replace the command blocks and result instructions with the current proof availability. -->
-
 To check a selected circuit proof, run
 
 ```sh
-{{scoped-proof-replay-command}}
+LEAN_PATH="$PWD/.agent/v001/build/proofs:$(lake env printenv LEAN_PATH)" lean --tstack=131072 crates/signal/proofs/property_1/theorem_1.lean
 ```
 
 To regenerate the translations and check all published Lean proofs for the release, run
 
 ```sh
-{{clean-release-replay-command}}
+python3 shared_proof_support/helper/global/extract.py
+python3 shared_proof_support/helper/global/check.py
 ```
 
-{{Give the expected success output and checked declaration count. Explain how to match those results to the theorem and trust report for each claimed proof in the proposition list.}} See the [checkout replay instructions](AGENTS.md#replay).
+Expect 13 matching files for Poseidon, seven for signal and six for withdraw. The release includes 45 proof modules with 156 named theorems, including two separate satisfiability theorems. The kernel check prints `151 kernel assumptions matched` for each of 27 credited roots. The translation inventory covers 24 declarations. Use each row ID to find the theorem and hypotheses in its trust report. The scoped command above checks the signal counter example after the dependencies have been built. See the [checkout replay instructions](AGENTS.md#replay).
 
 ## Circuits
 
-<!-- Use the Markdown heading’s generated fragment for each circuit’s contents link. Preserve underscores in circuit names. Repeat the entry block below it for each reviewed entry point. Replace the Patches link with plain text “Patches (unpatched)” when the entry has no local patches. Ignore empty-directory markers. Mark pending artifacts in plain text. -->
+<a name="circuit-signal"></a>
 
-<a name="circuit-{{circuit-id}}"></a>
+### signal
 
-### {{Circuit name}}
+<a name="circuit-signal-main"></a>
 
-<a name="circuit-{{entry-id}}"></a>
+#### main
 
-#### {{Entry point}}
+- [Specification](crates/signal/specification/SPECIFICATION.md)
+- [Specification Decisions](crates/signal/specification/SPEC_DECISIONS.md)
+- [Patches](crates/signal/patches/)
+- [Proposition List](crates/signal/specification/PROPOSITIONS.md)
+- [Trust Boundary](crates/signal/TRUSTBOUNDARY_INDEX.md)
 
-- [Specification]({{package-path}}/specification/SPECIFICATION.md)
-- [Specification Decisions]({{package-path}}/specification/SPEC_DECISIONS.md)
-- [Patches]({{package-path}}/patches/)
-- [Proposition List]({{package-path}}/specification/PROPOSITIONS.md)
-- [Trust Boundary]({{circuit-index-package-path}}/TRUSTBOUNDARY_INDEX.md)
+<a name="circuit-withdraw"></a>
+
+### withdraw
+
+<a name="circuit-withdraw-main"></a>
+
+#### main
+
+- [Specification](crates/withdraw/specification/SPECIFICATION.md)
+- [Specification Decisions](crates/withdraw/specification/SPEC_DECISIONS.md)
+- [Patches](crates/withdraw/patches/)
+- [Proposition List](crates/withdraw/specification/PROPOSITIONS.md)
+- [Trust Boundary](crates/withdraw/TRUSTBOUNDARY_INDEX.md)
 
 # Our Methodology
 
