@@ -88,7 +88,7 @@ The table uses y for the user vector w. Internal choices extend these 35 fields,
 
 ## 9. Formal relation
 
-The intended relation S is the conjunction of the original-input predicates below. Define R independently by the [generated entry](../transpile_lampe/signal-0.0.0/Extracted/Main.lean#L10) and [successful return](../../../shared_proof_support/satisfiability/Returns.lean#L8-L54). A trace t includes the execution derivation, with a matching final state for each fresh allocation choice. Run requires the stated ABI arguments, empty starting heap, empty generics, all checks successful and exactly the assigned return.
+The intended relation S is the conjunction of the original-input predicates below. Define R independently by the [generated entry](../transpile_lampe/signal-0.0.0/Extracted/Main.lean#L12-L21) and [successful return](../../../shared_proof_support/satisfiability/Returns.lean#L8-L54). A trace t includes the execution derivation, with a matching final state for each fresh allocation choice. Run requires the stated ABI arguments, empty starting heap, empty generics, all checks successful and exactly the assigned return.
 
 ```math
 R(x,w)\iff\exists t,\;\mathrm{Run}(x,w,t).
