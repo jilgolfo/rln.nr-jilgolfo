@@ -16,12 +16,24 @@ For every public x and private w, **The recipient has no 160-bit check**<br>$`R(
 
 | Part of the claim | State | Lean result | Circuit code | Enforced outside the circuit |
 | --- | --- | --- | --- | --- |
-| The recipient has no 160-bit check | not in the circuit | [RLN.Withdraw.property_3](theorem_3.lean#L8) | [Address](../../src/main.nr#L3-L8) · [patch](../../patches/src/main_patch.nr#L5-L10) · [translation](../../transpile_lampe/withdraw-0.0.0/Extracted/Main.lean#L10-L12) | none found |
+| Recipient encoding | not in the circuit | [RLN.Withdraw.property_3](theorem_3.lean#L8) | [Address](../../src/main.nr#L3-L8) · [patch](../../patches/src/main_patch.nr#L5-L10) · [translation](../../transpile_lampe/withdraw-0.0.0/Extracted/Main.lean#L10-L12) | none found |
+| Commitment under Unary | proved | [Result](../property_2/theorem_2.lean#L8) | [Entry](../../src/main.nr#L3-L8) | not needed |
 | Successful return on the violating assignment | proved | [Execution](../Examples.lean) | [withdraw](../../src/main.nr#L3-L8) | not needed |
 
 The original [withdraw](../../src/main.nr#L3-L8) takes fields without an earlier encoding check. The original beta.3 witness run and patched execution agree on the [listed inputs and returns](../Examples.lean). The [compatibility changes](../../transpile_lampe/TRUSTBOUNDARY.md) preserve these operands. The discrepancy was present before extraction. No verifier is included in the repository.
 
+The [characterization](../../../../shared_proof_support/Hashes.lean#L45-L46) gives the commitment under Unary. [Address substitution](../Binding.lean#L7-L10) in R needs no such premise. The refutation itself is independent of this primitive contract.
+
 ## Circuit trust boundary
+
+- **Poseidon contract** · [unresolved]
+
+  The premise [`h : Unary`](../../../../shared_proof_support/Hashes.lean#L10-L22) requires each extracted primitive in this entry environment to succeed and give exactly the [independent permutation](../../../../shared_proof_support/Ideal.lean) for all field inputs and admissible heaps. This covers one input. The [primitive source](../../../../external/poseidon/src/poseidon/bn254.nr#L15-L43), [protocol convention](../../specification/SPECIFICATION.md#32-poseidon) and [concrete execution](../satisfiability/theorem.lean#L12) support this interpretation. The universal implementation proof remains open. This premise imposes no encoding or entry acceptance condition.
+
+- **Downstream use** · [unresolved]
+
+  The verifier and registry must bind the full recipient to the proof and payout and validate the stake and withdrawal conditions. The user must sample a random secret. [Integration requirements](../../specification/SPECIFICATION.md#12-external-verification-requirements) apply outside the theorem. No caller implementation is present.
+
 
 The result concerns complete assignments. A deployment must check [protocol bindings](../../specification/SPECIFICATION.md#12-external-verification-requirements). This agent review does not establish a deployed exploit.
 

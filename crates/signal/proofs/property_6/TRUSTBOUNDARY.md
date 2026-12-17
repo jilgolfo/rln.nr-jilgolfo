@@ -16,12 +16,29 @@ For every public x and private w, **The comparison discards high bits**<br>$`R(x
 
 | Part of the claim | State | Lean result | Circuit code | Enforced outside the circuit |
 | --- | --- | --- | --- | --- |
-| The comparison discards high bits | not in the circuit | [RLN.Signal.property_6](theorem_6.lean#L8) | [Casts](../../src/utils.nr#L19-L24) · [patch](../../patches/src/utils_patch.nr#L23-L28) · [translation](../../transpile_lampe/signal-0.0.0/Extracted/Utils.lean#L23-L28) | none found |
+| Original width and order | not in the circuit | [RLN.Signal.property_6](theorem_6.lean#L8) | [Casts](../../src/utils.nr#L19-L24) · [patch](../../patches/src/utils_patch.nr#L23-L28) · [translation](../../transpile_lampe/signal-0.0.0/Extracted/Utils.lean#L23-L28) | none found |
+| Original ID below limit | not in the circuit | [Full ID](../Examples.lean#L15-L18) | [Use in slope](../../src/main.nr#L31-L36) | none found |
+| Original limit fits 32 bits | not in the circuit | [Wide limit](../property_1/theorem_1.lean#L11) | [Leaf](../../src/main.nr#L24-L32) | none found |
+| Binary input direction | not in the circuit | [Nonbit](../property_2/theorem_2.lean#L8) | [Test](../../src/utils.nr#L9-L13) | none found |
+| Root for binary directions under Hashes | proved | [Result](../property_3/theorem_3.lean#L8) | [Entry](../../src/main.nr#L24-L42) | not needed |
+| Share under Hashes | proved | [Result](../property_4/theorem_4.lean#L8) | [Entry](../../src/main.nr#L24-L42) | not needed |
+| Nullifier under Hashes | proved | [Result](../property_5/theorem_5.lean#L8) | [Entry](../../src/main.nr#L24-L42) | not needed |
 | Successful return on the violating assignment | proved | [Execution](../Examples.lean) | [signal](../../src/main.nr#L15-L41) | not needed |
 
 The original [signal](../../src/main.nr#L15-L41) takes fields without an earlier encoding check. The original beta.3 witness run and patched execution agree on the [listed inputs and returns](../Examples.lean). The [compatibility changes](../../transpile_lampe/TRUSTBOUNDARY.md) preserve these operands. The discrepancy was present before extraction. No verifier is included in the repository.
 
+The [retained implication](../Retained.lean#L12-L20) gives a counter residue below the limit, an equivalent binary path, the root on binary inputs, the share and the nullifier under Hashes. The refutation itself is independent of this primitive contract.
+
 ## Circuit trust boundary
+
+- **Poseidon contract** · [unresolved]
+
+  The premise [`h : Hashes`](../../../../shared_proof_support/Hashes.lean#L10-L22) requires each extracted primitive in this entry environment to succeed and give exactly the [independent permutation](../../../../shared_proof_support/Ideal.lean) for all field inputs and admissible heaps. This covers one, two and three inputs, with preservation of the live accumulator for a pair. The [primitive source](../../../../external/poseidon/src/poseidon/bn254.nr#L15-L43), [protocol convention](../../specification/SPECIFICATION.md#32-poseidon) and [concrete execution](../satisfiability/theorem.lean#L12) support this interpretation. The universal implementation proof remains open. This premise imposes no encoding or entry acceptance condition.
+
+- **Downstream use** · [unresolved]
+
+  The verifier must bind signal and epoch context, clients must recognize the root and the application must track nullifiers and distinct interpolation coordinates. The user must sample a random secret. [Integration requirements](../../specification/SPECIFICATION.md#12-external-verification-requirements) apply outside the theorem. No caller implementation is present.
+
 
 The result concerns complete assignments. A deployment must check [protocol bindings](../../specification/SPECIFICATION.md#12-external-verification-requirements). This agent review does not establish a deployed exploit.
 

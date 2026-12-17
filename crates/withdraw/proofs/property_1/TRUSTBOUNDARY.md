@@ -16,12 +16,23 @@ For every public x and private w, **The recipient has no 160-bit check**<br>$`R(
 
 | Part of the claim | State | Lean result | Circuit code | Enforced outside the circuit |
 | --- | --- | --- | --- | --- |
-| The recipient has no 160-bit check | not in the circuit | [RLN.Withdraw.property_1](theorem_1.lean#L8) | [Address](../../src/main.nr#L3-L8) · [patch](../../patches/src/main_patch.nr#L5-L10) · [translation](../../transpile_lampe/withdraw-0.0.0/Extracted/Main.lean#L10-L12) | none found |
+| Recipient encoding | not in the circuit | [RLN.Withdraw.property_1](theorem_1.lean#L8) | [Address](../../src/main.nr#L3-L8) · [patch](../../patches/src/main_patch.nr#L5-L10) · [translation](../../transpile_lampe/withdraw-0.0.0/Extracted/Main.lean#L10-L12) | none found |
 | Successful return on the violating assignment | proved | [Execution](../Examples.lean) | [withdraw](../../src/main.nr#L3-L8) | not needed |
 
 The original [withdraw](../../src/main.nr#L3-L8) takes fields without an earlier encoding check. The original beta.3 witness run and patched execution agree on the [listed inputs and returns](../Examples.lean). The [compatibility changes](../../transpile_lampe/TRUSTBOUNDARY.md) preserve these operands. The discrepancy was present before extraction. No verifier is included in the repository.
 
+The [characterization](../../../../shared_proof_support/Hashes.lean#L45-L46) gives the commitment under Unary. [Address substitution](../Binding.lean#L7-L10) in R needs no such premise. The refutation itself is independent of this primitive contract.
+
 ## Circuit trust boundary
+
+- **Poseidon contract** · [unresolved]
+
+  The premise [`h : Unary`](../../../../shared_proof_support/Hashes.lean#L10-L22) requires each extracted primitive in this entry environment to succeed and give exactly the [independent permutation](../../../../shared_proof_support/Ideal.lean) for all field inputs and admissible heaps. This covers one input. The [primitive source](../../../../external/poseidon/src/poseidon/bn254.nr#L15-L43), [protocol convention](../../specification/SPECIFICATION.md#32-poseidon) and [concrete execution](../satisfiability/theorem.lean#L12) support this interpretation. The universal implementation proof remains open. This premise imposes no encoding or entry acceptance condition.
+
+- **Downstream use** · [unresolved]
+
+  The verifier and registry must bind the full recipient to the proof and payout and validate the stake and withdrawal conditions. The user must sample a random secret. [Integration requirements](../../specification/SPECIFICATION.md#12-external-verification-requirements) apply outside the theorem. No caller implementation is present.
+
 
 The result concerns complete assignments. A deployment must check [protocol bindings](../../specification/SPECIFICATION.md#12-external-verification-requirements). This agent review does not establish a deployed exploit.
 
@@ -33,6 +44,50 @@ The kernel inventory for `RLN.Withdraw.property_1` has 152 distinct names. [102 
 - `RLN.Withdraw.wideCheck._native.native_decide.ax_1_1` · [unresolved]
 
   [Native computation](../../../../crates/withdraw/proofs/Examples.lean#L6) requires faithful compilation and execution.
+
+</details>
+
+<details>
+<summary>Lean standard assumptions</summary>
+
+- `propext`, `Classical.choice`, `Quot.sound` · [resolved]
+
+  The agent review accepts these foundations for logical extensionality, classical witnesses and finite-map quotients in the [entry](../../transpile_lampe/TRUSTBOUNDARY.md) and [heap semantics](../../../../shared_proof_support/satisfiability/Core.lean#L9-L84).
+
+</details>
+
+## Additional checks for the decision record
+
+The [honest assignment](../Honest.lean#L4) satisfies the ideal predicate. The additional conditional guarantees above use the following separate inventories.
+
+<details>
+<summary>Compiler assumptions</summary>
+
+The kernel inventory for `RLN.Withdraw.honest` has 50 distinct names. [46 field certificate decisions](../../../../ENVIRONMENT.md) enter through the [full call and BN254 parameter](../../../../shared_proof_support/satisfiability/Returns.lean#L8-L54). Their execution and [Noir correspondence](../../transpile_lampe/TRUSTBOUNDARY.md) remain unresolved.
+
+- `RLN.Withdraw.honest._native.native_decide.ax_1_1` · [unresolved]
+
+  [Native computation](../../../../crates/withdraw/proofs/Honest.lean#L4) requires faithful compilation and execution.
+
+</details>
+
+<details>
+<summary>Lean standard assumptions</summary>
+
+- `propext`, `Classical.choice`, `Quot.sound` · [resolved]
+
+  The agent review accepts these foundations for logical extensionality, classical witnesses and finite-map quotients in the [entry](../../transpile_lampe/TRUSTBOUNDARY.md) and [heap semantics](../../../../shared_proof_support/satisfiability/Core.lean#L9-L84).
+
+</details>
+
+<details>
+<summary>Compiler assumptions</summary>
+
+The kernel inventory for `RLN.Withdraw.substitute`, `RLN.Withdraw.characterization` has 152 distinct names. [102 environment and 46 field certificate decisions](../../../../ENVIRONMENT.md) enter through the [full call and BN254 parameter](../../../../shared_proof_support/satisfiability/Returns.lean#L8-L54). Their execution and [Noir correspondence](../../transpile_lampe/TRUSTBOUNDARY.md) remain unresolved.
+
+- `RLN.Withdraw.uniqueMain._native.native_decide.ax_1_1` · [unresolved]
+
+  [Native computation](../../../../shared_proof_support/Hashes.lean#L36) requires faithful compilation and execution.
 
 </details>
 
