@@ -30,7 +30,12 @@ An agent wrote this record. No person confirmed a decision unless its row says s
 
 **Readings compared**
 
-Pending.
+| D1 | Reading | Soundness | Completeness |
+| --- | --- | --- | --- |
+| P1.1 and Q1.1 | (a) Original 32-bit operands, adopted | Fails for [both operands](../proofs/property_1/theorem_1.lean#L8-L13). | [Exact words and successful comparison](../proofs/property_7/theorem_7.lean#L8) for all valid assignments. |
+| Counter condition | (b) Compare residues only | [Forward implication](../proofs/Characterization.lean#L37-L45) under Hashes. | [Reverse implication](../proofs/Characterization.lean#L37-L45) under Hashes with [binary fold agreement](../proofs/Fold.lean#L11). |
+
+Reading (b) drops the requirement to recover the original words. The [comparison itself](../../../shared_proof_support/Hashes.lean#L62-L76) uses no hash premise. Changing D1 alone leaves the binary path refutation intact.
 
 ## 3. Left out of the ideal specification
 
