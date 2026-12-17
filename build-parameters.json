@@ -1,0 +1,31 @@
+{
+  "selected": "v001",
+  "versions": {
+    "v001": {
+      "reference_branch": "main",
+      "source_commit": "f48fc4455a643ec4772fa8e41ae99582e41110cb",
+      "repository": "../rln.nr-jilgolfo",
+      "project": "rln.nr",
+      "specification": "https://rate-limiting-nullifier.github.io/rln-docs/rln.html",
+      "workspace_adaptation": null,
+      "dependencies": {},
+      "entries": {
+        "signal": {
+          "package": "crates/signal",
+          "entry": "src/main.nr::main",
+          "parameters": {
+            "DEPTH": 16,
+            "comparison_bits": 32
+          },
+          "overrides": {}
+        },
+        "withdraw": {
+          "package": "crates/withdraw",
+          "entry": "src/main.nr::main",
+          "parameters": {},
+          "overrides": {}
+        }
+      }
+    }
+  }
+}
