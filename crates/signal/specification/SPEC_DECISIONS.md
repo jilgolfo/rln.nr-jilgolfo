@@ -1,0 +1,41 @@
+# Specification Decisions for signal
+
+[Circuit specification](SPECIFICATION.md) · [Proposition list](PROPOSITIONS.md)
+
+An agent wrote this record. No person confirmed a decision unless its row says so. It lists each place where the sources did not fix a requirement and the decision taken there, each part of the ideal specification that the circuit does not meet, and each clause that the agent itself had to correct.
+
+**Human review pending:** 1 of 1 decisions.
+
+## 1. Coverage of the specification
+
+| Condition | Clause | Fixed by |
+| --- | --- | --- |
+| [ABI](SPECIFICATION.md#6-public-inputs) | Full field domain, original argument order, private secret and assigned public returns. | [Formal inputs and outputs](https://github.com/Rate-Limiting-Nullifier/rln-docs/blob/debd483ae1ccffb07996672360ff28013359f958/src/formal_spec.md#L66-L83) |
+| [Path arrays](SPECIFICATION.md#7-user-provided-private-inputs) | One sibling and one direction per level, instantiated at depth 16. | [Merkle parameters](https://github.com/Rate-Limiting-Nullifier/rln-docs/blob/debd483ae1ccffb07996672360ff28013359f958/src/formal_spec.md#L23-L35) |
+| [Counter range (P_1)](SPECIFICATION.md#p-1) | ID below limit | [Formal condition](https://github.com/Rate-Limiting-Nullifier/rln-docs/blob/debd483ae1ccffb07996672360ff28013359f958/src/formal_spec.md#L46-L57) and D1 |
+| [Counter range (P_1)](SPECIFICATION.md#p-1) | Both operands fit the configured width | [Formal condition](https://github.com/Rate-Limiting-Nullifier/rln-docs/blob/debd483ae1ccffb07996672360ff28013359f958/src/formal_spec.md#L46-L57) and D1 |
+| [Binary path (P_2)](SPECIFICATION.md#p-2) | The supplied direction itself is a bit. The selector in the fold must equal it. | [Formal condition](https://github.com/Rate-Limiting-Nullifier/rln-docs/blob/debd483ae1ccffb07996672360ff28013359f958/src/formal_spec.md#L29-L32) |
+| [Rate commitment and root (P_3)](SPECIFICATION.md#p-3) | Hash secret then limit | [Formal condition](https://github.com/Rate-Limiting-Nullifier/rln-docs/blob/debd483ae1ccffb07996672360ff28013359f958/src/formal_spec.md#L85-L89) and [path order](https://github.com/Rate-Limiting-Nullifier/rln-docs/blob/debd483ae1ccffb07996672360ff28013359f958/src/formal_spec.md#L29-L35) |
+| [Rate commitment and root (P_3)](SPECIFICATION.md#p-3) | Fold in path order and return the final root | [Formal condition](https://github.com/Rate-Limiting-Nullifier/rln-docs/blob/debd483ae1ccffb07996672360ff28013359f958/src/formal_spec.md#L85-L89) and [path order](https://github.com/Rate-Limiting-Nullifier/rln-docs/blob/debd483ae1ccffb07996672360ff28013359f958/src/formal_spec.md#L29-L35) |
+| [Share (P_4)](SPECIFICATION.md#p-4) | Slope binds secret, external nullifier and ID | [Formal condition](https://github.com/Rate-Limiting-Nullifier/rln-docs/blob/debd483ae1ccffb07996672360ff28013359f958/src/formal_spec.md#L92-L95) |
+| [Share (P_4)](SPECIFICATION.md#p-4) | Linear share at the public coordinate | [Formal condition](https://github.com/Rate-Limiting-Nullifier/rln-docs/blob/debd483ae1ccffb07996672360ff28013359f958/src/formal_spec.md#L92-L95) |
+| [Nullifier (P_5)](SPECIFICATION.md#p-5) | Hash the same slope used for the share. | [Formal condition](https://github.com/Rate-Limiting-Nullifier/rln-docs/blob/debd483ae1ccffb07996672360ff28013359f958/src/formal_spec.md#L92-L95) |
+| [Composition](SPECIFICATION.md#10-circuit-statement) | All clauses apply to one assignment and one compatible execution. | [Circuit](https://github.com/Rate-Limiting-Nullifier/rln-docs/blob/debd483ae1ccffb07996672360ff28013359f958/src/formal_spec.md#L61-L95) |
+
+## 2. Gap decisions
+
+| ID | Gap | Readings considered | Decision | Attack that the decision excludes | Cost for completeness | Review |
+| --- | --- | --- | --- | --- | --- | --- |
+| D1 | The [range gadget](https://github.com/Rate-Limiting-Nullifier/rln-docs/blob/debd483ae1ccffb07996672360ff28013359f958/src/formal_spec.md#L46-L57) leaves its width configurable. | (a) Both inputs are unsigned 32-bit representatives. (b) Compare only low words (implemented). | Use (a) at the width of the selected comparison. The reference restricts inputs before the comparison. | Different full IDs could consume the same counter slot while changing the slope. | Exclude high representatives even if their low words pass. | decided by the agent, human review pending |
+
+**Readings compared**
+
+Pending.
+
+## 3. Left out of the ideal specification
+
+Pending.
+
+## 4. Corrections of this specification
+
+None.

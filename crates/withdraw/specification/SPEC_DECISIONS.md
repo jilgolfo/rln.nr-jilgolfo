@@ -1,0 +1,34 @@
+# Specification Decisions for withdraw
+
+[Circuit specification](SPECIFICATION.md) · [Proposition list](PROPOSITIONS.md)
+
+An agent wrote this record. No person confirmed a decision unless its row says so. It lists each place where the sources did not fix a requirement and the decision taken there, each part of the ideal specification that the circuit does not meet, and each clause that the agent itself had to correct.
+
+**Human review pending:** 1 of 1 decisions.
+
+## 1. Coverage of the specification
+
+| Condition | Clause | Fixed by |
+| --- | --- | --- |
+| [ABI](SPECIFICATION.md#6-public-inputs) | Full field domain, original argument order, private secret and assigned public returns. | [Formal inputs and outputs](https://github.com/Rate-Limiting-Nullifier/rln-docs/blob/debd483ae1ccffb07996672360ff28013359f958/src/formal_spec.md#L103-L110) |
+| [Recipient encoding (P_1)](SPECIFICATION.md#p-1) | Use the original scalar as a canonical 20-byte Ethereum address | [Formal condition](https://github.com/Rate-Limiting-Nullifier/rln-docs/blob/debd483ae1ccffb07996672360ff28013359f958/src/formal_spec.md#L99-L107) and D1 |
+| [Identity commitment (P_2)](SPECIFICATION.md#p-2) | The single-input commitment depends only on the secret | [Formal condition](https://github.com/Rate-Limiting-Nullifier/rln-docs/blob/debd483ae1ccffb07996672360ff28013359f958/src/formal_spec.md#L103-L110) |
+| [Composition](SPECIFICATION.md#10-circuit-statement) | All clauses apply to one assignment and one compatible execution. | [Circuit](https://github.com/Rate-Limiting-Nullifier/rln-docs/blob/debd483ae1ccffb07996672360ff28013359f958/src/formal_spec.md#L99-L110) |
+
+## 2. Gap decisions
+
+| ID | Gap | Readings considered | Decision | Attack that the decision excludes | Cost for completeness | Review |
+| --- | --- | --- | --- | --- | --- | --- |
+| D1 | The [field address](https://github.com/Rate-Limiting-Nullifier/rln-docs/blob/debd483ae1ccffb07996672360ff28013359f958/src/formal_spec.md#L107) has no explicit encoding rule. | (a) Canonical unsigned 160-bit address. (b) Any scalar (implemented). | Use (a). Each 20-byte recipient must have one field encoding. All 20-byte patterns are addresses. | High bits could create multiple encodings if a recipient is truncated. | Exclude values at or above the 160-bit boundary. | decided by the agent, human review pending |
+
+**Readings compared**
+
+Pending.
+
+## 3. Left out of the ideal specification
+
+Pending.
+
+## 4. Corrections of this specification
+
+None.

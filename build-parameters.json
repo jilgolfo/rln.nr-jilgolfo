@@ -140,7 +140,192 @@
         "external/poseidon/transpile_lampe/poseidon-0.0.0/Extracted/Poseidon/Bn254/Perm.lean": "6defb77a282f10f2825c52bb7a8c5ac6283c2c55f5c995f57806e7c09f7135d4"
       },
       "proof_replay": "python3 helper/global/proofs.py",
-      "nargo_reference_sha256": "7f8e010bdeac7a11ef7c5d73bf3470c6fdcefdb851849654dea482ca33ff376d"
+      "nargo_reference_sha256": "7f8e010bdeac7a11ef7c5d73bf3470c6fdcefdb851849654dea482ca33ff376d",
+      "reference_docs_commit": "debd483ae1ccffb07996672360ff28013359f958",
+      "properties": {
+        "signal": {
+          "P1.1": {
+            "file_id": 1,
+            "direction": "soundness",
+            "claim": "**Counter range**<br>$`R(x,w)\\Rightarrow`$<br>$`0\\le [m]\\lt [L]\\lt 2^{32}`$",
+            "theorem": "crates/signal/proofs/property_1/theorem_1.lean",
+            "trust": "crates/signal/proofs/property_1/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "P2.1": {
+            "file_id": 2,
+            "direction": "soundness",
+            "claim": "**Binary path**<br>$`R(x,w)\\Rightarrow`$<br>$`\\forall i\\lt16,\\ d_i\\in\\{0,1\\}`$",
+            "theorem": "crates/signal/proofs/property_2/theorem_2.lean",
+            "trust": "crates/signal/proofs/property_2/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "P3.1": {
+            "file_id": 3,
+            "direction": "soundness",
+            "claim": "**Rate commitment and root**<br>$`R(x,w)\\Rightarrow`$<br>$`B(d)\\Rightarrow r=z_{16}`$",
+            "theorem": "crates/signal/proofs/property_3/theorem_3.lean",
+            "trust": "crates/signal/proofs/property_3/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "P4.1": {
+            "file_id": 4,
+            "direction": "soundness",
+            "claim": "**Share**<br>$`R(x,w)\\Rightarrow`$<br>$`y=s+H_3(s,e,m)u`$",
+            "theorem": "crates/signal/proofs/property_4/theorem_4.lean",
+            "trust": "crates/signal/proofs/property_4/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "P5.1": {
+            "file_id": 5,
+            "direction": "soundness",
+            "claim": "**Nullifier**<br>$`R(x,w)\\Rightarrow`$<br>$`n=H_1(H_3(s,e,m))`$",
+            "theorem": "crates/signal/proofs/property_5/theorem_5.lean",
+            "trust": "crates/signal/proofs/property_5/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "P-shared.1": {
+            "file_id": 6,
+            "direction": "soundness",
+            "claim": "**Composition**<br>$`R(x,w)\\Rightarrow`$<br>$`S(x,w)`$",
+            "theorem": "crates/signal/proofs/property_6/theorem_6.lean",
+            "trust": "crates/signal/proofs/property_6/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "Q1.1": {
+            "file_id": 7,
+            "direction": "completeness",
+            "claim": "**Counter range**<br>$`S(x,w)\\Rightarrow`$<br>$`\\exists t,\\;[m]_{32}=[m]\\land [L]_{32}=[L]\\land [m]_{32}\\lt [L]_{32}`$",
+            "theorem": "crates/signal/proofs/property_7/theorem_7.lean",
+            "trust": "crates/signal/proofs/property_7/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "Q2.1": {
+            "file_id": 8,
+            "direction": "completeness",
+            "claim": "**Binary path**<br>$`S(x,w)\\Rightarrow`$<br>$`\\exists t,\\;\\forall i\\lt16,\\ j_i(t)=[d_i]\\land j_i(t)\\in\\{0,1\\}`$",
+            "theorem": "crates/signal/proofs/property_8/theorem_8.lean",
+            "trust": "crates/signal/proofs/property_8/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "Q3.1": {
+            "file_id": 9,
+            "direction": "completeness",
+            "claim": "**Rate commitment and root**<br>$`S(x,w)\\Rightarrow`$<br>$`\\exists t,\\;z_0(t)=H_2(H_1(s),L)\\land (\\forall i\\lt16,\\ z_{i+1}(t)=M(z_i(t),b_i,j_i(t)))\\land z_{16}(t)=r`$",
+            "theorem": "crates/signal/proofs/property_9/theorem_9.lean",
+            "trust": "crates/signal/proofs/property_9/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "Q4.1": {
+            "file_id": 10,
+            "direction": "completeness",
+            "claim": "**Share**<br>$`S(x,w)\\Rightarrow`$<br>$`\\exists t,\\;a(t)=H_3(s,e,m)\\land y=s+a(t)u`$",
+            "theorem": "crates/signal/proofs/property_10/theorem_10.lean",
+            "trust": "crates/signal/proofs/property_10/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "Q5.1": {
+            "file_id": 11,
+            "direction": "completeness",
+            "claim": "**Nullifier**<br>$`S(x,w)\\Rightarrow`$<br>$`\\exists t,\\;n=H_1(a(t))`$",
+            "theorem": "crates/signal/proofs/property_11/theorem_11.lean",
+            "trust": "crates/signal/proofs/property_11/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "Q-shared.1": {
+            "file_id": 12,
+            "direction": "completeness",
+            "claim": "**Composition**<br>$`S(x,w)\\Rightarrow`$<br>$`R(x,w)`$",
+            "theorem": "crates/signal/proofs/property_12/theorem_12.lean",
+            "trust": "crates/signal/proofs/property_12/TRUSTBOUNDARY.md",
+            "status": "pending"
+          }
+        },
+        "withdraw": {
+          "P1.1": {
+            "file_id": 1,
+            "direction": "soundness",
+            "claim": "**Recipient encoding**<br>$`R(x,w)\\Rightarrow`$<br>$`[A]\\lt2^{160}`$",
+            "theorem": "crates/withdraw/proofs/property_1/theorem_1.lean",
+            "trust": "crates/withdraw/proofs/property_1/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "P2.1": {
+            "file_id": 2,
+            "direction": "soundness",
+            "claim": "**Identity commitment**<br>$`R(x,w)\\Rightarrow`$<br>$`C=H_1(s)`$",
+            "theorem": "crates/withdraw/proofs/property_2/theorem_2.lean",
+            "trust": "crates/withdraw/proofs/property_2/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "P-shared.1": {
+            "file_id": 3,
+            "direction": "soundness",
+            "claim": "**Composition**<br>$`R(x,w)\\Rightarrow`$<br>$`S(x,w)`$",
+            "theorem": "crates/withdraw/proofs/property_3/theorem_3.lean",
+            "trust": "crates/withdraw/proofs/property_3/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "Q1.1": {
+            "file_id": 4,
+            "direction": "completeness",
+            "claim": "**Recipient encoding**<br>$`S(x,w)\\Rightarrow`$<br>$`\\exists t,\\;A(t)=A\\land [A]\\lt2^{160}`$",
+            "theorem": "crates/withdraw/proofs/property_4/theorem_4.lean",
+            "trust": "crates/withdraw/proofs/property_4/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "Q2.1": {
+            "file_id": 5,
+            "direction": "completeness",
+            "claim": "**Identity commitment**<br>$`S(x,w)\\Rightarrow`$<br>$`\\exists t,\\;C(t)=H_1(s)=C`$",
+            "theorem": "crates/withdraw/proofs/property_5/theorem_5.lean",
+            "trust": "crates/withdraw/proofs/property_5/TRUSTBOUNDARY.md",
+            "status": "pending"
+          },
+          "Q-shared.1": {
+            "file_id": 6,
+            "direction": "completeness",
+            "claim": "**Composition**<br>$`S(x,w)\\Rightarrow`$<br>$`R(x,w)`$",
+            "theorem": "crates/withdraw/proofs/property_6/theorem_6.lean",
+            "trust": "crates/withdraw/proofs/property_6/TRUSTBOUNDARY.md",
+            "status": "pending"
+          }
+        }
+      },
+      "property_counts": {
+        "signal": {
+          "soundness": {
+            "pending": 6,
+            "partially verified": 0,
+            "verified (logical assumptions)": 0,
+            "verified": 0,
+            "disproven": 0
+          },
+          "completeness": {
+            "pending": 6,
+            "partially verified": 0,
+            "verified (logical assumptions)": 0,
+            "verified": 0,
+            "disproven": 0
+          }
+        },
+        "withdraw": {
+          "soundness": {
+            "pending": 3,
+            "partially verified": 0,
+            "verified (logical assumptions)": 0,
+            "verified": 0,
+            "disproven": 0
+          },
+          "completeness": {
+            "pending": 3,
+            "partially verified": 0,
+            "verified (logical assumptions)": 0,
+            "verified": 0,
+            "disproven": 0
+          }
+        }
+      }
     }
   }
 }
