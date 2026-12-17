@@ -172,26 +172,44 @@
           "P3.1": {
             "file_id": 3,
             "direction": "soundness",
-            "claim": "**Rate commitment and root**<br>$`R(x,w)\\Rightarrow`$<br>$`B(d)\\Rightarrow r=z_{16}`$",
+            "claim": "**Rate commitment and root**<br>$`R(x,w)\\Rightarrow`$<br>$`B(d)\\Rightarrow r=z_{16}`$<br>Assumes `Hashes` for Poseidon.",
             "theorem": "crates/signal/proofs/property_3/theorem_3.lean",
             "trust": "crates/signal/proofs/property_3/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified (logical assumptions)",
+            "case": "Check the universal Poseidon contract `Hashes` for rate commitment and root.",
+            "premise": "h : Hashes (env false)",
+            "declarations": [
+              "RLN.Signal.property_3"
+            ],
+            "line": 8
           },
           "P4.1": {
             "file_id": 4,
             "direction": "soundness",
-            "claim": "**Share**<br>$`R(x,w)\\Rightarrow`$<br>$`y=s+H_3(s,e,m)u`$",
+            "claim": "**Share**<br>$`R(x,w)\\Rightarrow`$<br>$`y=s+H_3(s,e,m)u`$<br>Assumes `Hashes` for Poseidon.",
             "theorem": "crates/signal/proofs/property_4/theorem_4.lean",
             "trust": "crates/signal/proofs/property_4/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified (logical assumptions)",
+            "case": "Check the universal Poseidon contract `Hashes` for share.",
+            "premise": "h : Hashes (env false)",
+            "declarations": [
+              "RLN.Signal.property_4"
+            ],
+            "line": 8
           },
           "P5.1": {
             "file_id": 5,
             "direction": "soundness",
-            "claim": "**Nullifier**<br>$`R(x,w)\\Rightarrow`$<br>$`n=H_1(H_3(s,e,m))`$",
+            "claim": "**Nullifier**<br>$`R(x,w)\\Rightarrow`$<br>$`n=H_1(H_3(s,e,m))`$<br>Assumes `Hashes` for Poseidon.",
             "theorem": "crates/signal/proofs/property_5/theorem_5.lean",
             "trust": "crates/signal/proofs/property_5/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified (logical assumptions)",
+            "case": "Check the universal Poseidon contract `Hashes` for nullifier.",
+            "premise": "h : Hashes (env false)",
+            "declarations": [
+              "RLN.Signal.property_5"
+            ],
+            "line": 8
           },
           "P-shared.1": {
             "file_id": 6,
@@ -211,7 +229,11 @@
             "claim": "**Counter range**<br>$`S(x,w)\\Rightarrow`$<br>$`\\exists t,\\;[m]_{32}=[m]\\land [L]_{32}=[L]\\land [m]_{32}\\lt [L]_{32}`$",
             "theorem": "crates/signal/proofs/property_7/theorem_7.lean",
             "trust": "crates/signal/proofs/property_7/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified",
+            "declarations": [
+              "RLN.Signal.property_7"
+            ],
+            "line": 8
           },
           "Q2.1": {
             "file_id": 8,
@@ -219,31 +241,53 @@
             "claim": "**Binary path**<br>$`S(x,w)\\Rightarrow`$<br>$`\\exists t,\\;\\forall i\\lt16,\\ j_i(t)=[d_i]\\land j_i(t)\\in\\{0,1\\}`$",
             "theorem": "crates/signal/proofs/property_8/theorem_8.lean",
             "trust": "crates/signal/proofs/property_8/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified",
+            "declarations": [
+              "RLN.Signal.property_8"
+            ],
+            "line": 8
           },
           "Q3.1": {
             "file_id": 9,
             "direction": "completeness",
-            "claim": "**Rate commitment and root**<br>$`S(x,w)\\Rightarrow`$<br>$`\\exists t,\\;z_0(t)=H_2(H_1(s),L)\\land (\\forall i\\lt16,\\ z_{i+1}(t)=M(z_i(t),b_i,j_i(t)))\\land z_{16}(t)=r`$",
+            "claim": "**Rate commitment and root**<br>$`S(x,w)\\Rightarrow`$<br>$`\\exists t,\\;z_0(t)=H_2(H_1(s),L)\\land (\\forall i\\lt16,\\ z_{i+1}(t)=M(z_i(t),b_i,j_i(t)))\\land z_{16}(t)=r`$<br>Assumes `Hashes` for Poseidon.",
             "theorem": "crates/signal/proofs/property_9/theorem_9.lean",
             "trust": "crates/signal/proofs/property_9/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified (logical assumptions)",
+            "case": "Check the universal Poseidon contract `Hashes` for rate commitment and root.",
+            "premise": "h : Hashes (env false)",
+            "declarations": [
+              "RLN.Signal.property_9"
+            ],
+            "line": 8
           },
           "Q4.1": {
             "file_id": 10,
             "direction": "completeness",
-            "claim": "**Share**<br>$`S(x,w)\\Rightarrow`$<br>$`\\exists t,\\;a(t)=H_3(s,e,m)\\land y=s+a(t)u`$",
+            "claim": "**Share**<br>$`S(x,w)\\Rightarrow`$<br>$`\\exists t,\\;a(t)=H_3(s,e,m)\\land y=s+a(t)u`$<br>Assumes `Hashes` for Poseidon.",
             "theorem": "crates/signal/proofs/property_10/theorem_10.lean",
             "trust": "crates/signal/proofs/property_10/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified (logical assumptions)",
+            "case": "Check the universal Poseidon contract `Hashes` for share.",
+            "premise": "h : Hashes (env false)",
+            "declarations": [
+              "RLN.Signal.property_10"
+            ],
+            "line": 8
           },
           "Q5.1": {
             "file_id": 11,
             "direction": "completeness",
-            "claim": "**Nullifier**<br>$`S(x,w)\\Rightarrow`$<br>$`\\exists t,\\;n=H_1(a(t))`$",
+            "claim": "**Nullifier**<br>$`S(x,w)\\Rightarrow`$<br>$`\\exists t,\\;n=H_1(a(t))`$<br>Assumes `Hashes` for Poseidon.",
             "theorem": "crates/signal/proofs/property_11/theorem_11.lean",
             "trust": "crates/signal/proofs/property_11/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified (logical assumptions)",
+            "case": "Check the universal Poseidon contract `Hashes` for nullifier.",
+            "premise": "h : Hashes (env false)",
+            "declarations": [
+              "RLN.Signal.property_11"
+            ],
+            "line": 8
           },
           "Q-shared.1": {
             "file_id": 12,
@@ -270,10 +314,16 @@
           "P2.1": {
             "file_id": 2,
             "direction": "soundness",
-            "claim": "**Identity commitment**<br>$`R(x,w)\\Rightarrow`$<br>$`C=H_1(s)`$",
+            "claim": "**Identity commitment**<br>$`R(x,w)\\Rightarrow`$<br>$`C=H_1(s)`$<br>Assumes `Unary` for Poseidon.",
             "theorem": "crates/withdraw/proofs/property_2/theorem_2.lean",
             "trust": "crates/withdraw/proofs/property_2/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified (logical assumptions)",
+            "case": "Check the universal Poseidon contract `Unary` for identity commitment.",
+            "premise": "h : Unary (env true)",
+            "declarations": [
+              "RLN.Withdraw.property_2"
+            ],
+            "line": 8
           },
           "P-shared.1": {
             "file_id": 3,
@@ -293,15 +343,25 @@
             "claim": "**Recipient encoding**<br>$`S(x,w)\\Rightarrow`$<br>$`\\exists t,\\;A(t)=A\\land [A]\\lt2^{160}`$",
             "theorem": "crates/withdraw/proofs/property_4/theorem_4.lean",
             "trust": "crates/withdraw/proofs/property_4/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified",
+            "declarations": [
+              "RLN.Withdraw.property_4"
+            ],
+            "line": 8
           },
           "Q2.1": {
             "file_id": 5,
             "direction": "completeness",
-            "claim": "**Identity commitment**<br>$`S(x,w)\\Rightarrow`$<br>$`\\exists t,\\;C(t)=H_1(s)=C`$",
+            "claim": "**Identity commitment**<br>$`S(x,w)\\Rightarrow`$<br>$`\\exists t,\\;C(t)=H_1(s)=C`$<br>Assumes `Unary` for Poseidon.",
             "theorem": "crates/withdraw/proofs/property_5/theorem_5.lean",
             "trust": "crates/withdraw/proofs/property_5/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified (logical assumptions)",
+            "case": "Check the universal Poseidon contract `Unary` for identity commitment.",
+            "premise": "h : Unary (env true)",
+            "declarations": [
+              "RLN.Withdraw.property_5"
+            ],
+            "line": 8
           },
           "Q-shared.1": {
             "file_id": 6,
@@ -316,33 +376,33 @@
       "property_counts": {
         "signal": {
           "soundness": {
-            "pending": 3,
+            "pending": 0,
             "partially verified": 0,
-            "verified (logical assumptions)": 0,
+            "verified (logical assumptions)": 3,
             "verified": 0,
             "disproven": 3
           },
           "completeness": {
-            "pending": 6,
+            "pending": 1,
             "partially verified": 0,
-            "verified (logical assumptions)": 0,
-            "verified": 0,
+            "verified (logical assumptions)": 3,
+            "verified": 2,
             "disproven": 0
           }
         },
         "withdraw": {
           "soundness": {
-            "pending": 1,
+            "pending": 0,
             "partially verified": 0,
-            "verified (logical assumptions)": 0,
+            "verified (logical assumptions)": 1,
             "verified": 0,
             "disproven": 2
           },
           "completeness": {
-            "pending": 3,
+            "pending": 1,
             "partially verified": 0,
-            "verified (logical assumptions)": 0,
-            "verified": 0,
+            "verified (logical assumptions)": 1,
+            "verified": 1,
             "disproven": 0
           }
         }
