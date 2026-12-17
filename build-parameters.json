@@ -8,7 +8,18 @@
       "project": "rln.nr",
       "specification": "https://rate-limiting-nullifier.github.io/rln-docs/rln.html",
       "workspace_adaptation": null,
-      "dependencies": {},
+      "dependencies": {
+        "poseidon": {
+          "path": "external/poseidon",
+          "url": "https://github.com/noir-lang/poseidon",
+          "revision": "5be402ab30b42eca62634a60725cdb3ba55a2482",
+          "arities": [
+            1,
+            2,
+            3
+          ]
+        }
+      },
       "entries": {
         "signal": {
           "package": "crates/signal",
@@ -17,14 +28,96 @@
             "DEPTH": 16,
             "comparison_bits": 32
           },
-          "overrides": {}
+          "overrides": {},
+          "translation": "crates/signal/transpile_lampe",
+          "compilation": "passed",
+          "extraction": "regenerated and compared",
+          "original_compile_error": "missing std::hash::poseidon, u8 index",
+          "proof_status": "pending"
         },
         "withdraw": {
           "package": "crates/withdraw",
           "entry": "src/main.nr::main",
           "parameters": {},
-          "overrides": {}
+          "overrides": {},
+          "translation": "crates/withdraw/transpile_lampe",
+          "compilation": "passed",
+          "extraction": "regenerated and compared",
+          "original_compile_error": "missing std::hash::poseidon",
+          "proof_status": "pending"
         }
+      },
+      "transpiler": "Lampe",
+      "toolchain": {
+        "lampe": "f95ffc03fa5d01b148a14c1e3fa0e7897f8db9e4",
+        "upstream": "https://github.com/PlanetMacro/lampe.git",
+        "rust": "1.90.0",
+        "lean": "v4.29.1",
+        "lean_commit": "f72c35b3f637c8c6571d353742168ab66cc22c00",
+        "noir_frontend": "74d6be658e1ad252f87943292ba09bdd4da80bd4",
+        "stdlib": "stdlib/lampe/std-1.0.0-beta.14",
+        "reference_noir": "ceaa1986628197bd1170147f6a07f0f98d21030a",
+        "reference_release": "v1.0.0-beta.3",
+        "reference_basis": "Unpinned checkout. Historical compiler supporting both original imports and indices.",
+        "field": "BN254 scalar",
+        "lake_lock": "lake-manifest.json"
+      },
+      "extraction_replay": "bash helper/global/replay.sh",
+      "inputs_sha256": {
+        "Nargo.toml": "916576693ec9eca6776f4c5226ccfe4800d3fa4a702f4412ed52d6b28812c6db",
+        "lake-manifest.json": "d8c8cfd155299e3ab728ddf7948b484536150f05c5488421951046f4ef611de7",
+        "lean-toolchain": "7dc000621e0046d1aada809e2b7177e64454645cf4c741e9daaf79c99ec2e7a2",
+        "crates/signal/Nargo.toml": "276cc6fe3ea30ed5f38b60d0d9e8a32d9d7766aeeb822ea40d7c1bdf59a2e30e",
+        "crates/withdraw/Nargo.toml": "f709f6fdfa174f0b8fa4c4b29479422c398247c922726d87e8cd4f7cfa5ba82b",
+        "crates/signal/src/utils.nr": "258bc3d43ced3ff63d0c3ac998d8cdd4fdb87928d5dd754ece8fc118044b17da",
+        "crates/signal/src/main.nr": "71b97b44ad60811367f0d9078642b04756dba6c8366049c3a9cae66f0c424664",
+        "crates/signal/patches/Nargo.toml.diff": "835a42be740bb5aaf8f9423507aeecbc5d433761330126b86a7d9468329994ae",
+        "crates/signal/patches/Nargo_patch.toml": "f9a293f95237c9f0e965ee47710d33ff27a8154d6d7f2484adc21239cda04445",
+        "crates/signal/transpile_lampe/signal-0.0.0.lean": "75ee75195af0212e828661775e91d9eed24ba2f8eebc9c7238f2af462720b47f",
+        "crates/signal/transpile_lampe/lakefile.toml": "2020b99719162eb58c5c269c853aaac74506af22b42b76909bc66f7e510cd2b8",
+        "crates/signal/patches/src/utils.diff": "401a34693c0eb19afb33e83469822ff4e685b4a0b75cb50740a1f17ee627bdb6",
+        "crates/signal/patches/src/main_patch.nr": "71ebf32be80e795f7014db32b41c11924be3dc8900175c79bc901c29f88bab97",
+        "crates/signal/patches/src/utils_patch.nr": "e972909d6868475eafe84647e25d78b07b2ed15e9076b2e4d6a6bc2ba729a7fa",
+        "crates/signal/patches/src/main.diff": "c7a18a3f75eab7e4d31e5e1c84c3017938dd5554d61388ae2fa3443471fda5d5",
+        "crates/signal/transpile_lampe/signal-0.0.0/Extracted.lean": "5b1046be4a8e8fd48a7214df86dae266b353a20ba7ed7b7176e4d2f68bfb7a40",
+        "crates/signal/transpile_lampe/signal-0.0.0/Extracted/GeneratedTypes.lean": "630c0b940b4247ce2281ac5546c2025463f0856c3f21dfe7cf770f088f94a2ec",
+        "crates/signal/transpile_lampe/signal-0.0.0/Extracted/Utils.lean": "52830789f86bd0c8bd7da410ec9acdb5f4e832c8367273428cc43c8c7fe049ac",
+        "crates/signal/transpile_lampe/signal-0.0.0/Extracted/Main.lean": "52e3c5071aac0700fd09b8d5d2cfc7d42eb3b03838abc387229a6433ea3772f0",
+        "crates/withdraw/src/main.nr": "172a391491c73beeb97664ef93a84f197d96f81084993d39cf3a5fa8fb94712c",
+        "crates/withdraw/patches/Nargo.toml.diff": "d04d930354b07faec62101f28d055dfdfdd65435f99e90a83c95b267aacf3a93",
+        "crates/withdraw/patches/Nargo_patch.toml": "072a45ec12f1b5ee032197d5dedb4eec7c807e4c704f68ccecb0314d32a0ffeb",
+        "crates/withdraw/transpile_lampe/withdraw-0.0.0.lean": "9d3010b3d67f55465b8288e51f8d93a818c85262dbb8ad307840d0c8c554a80b",
+        "crates/withdraw/transpile_lampe/lakefile.toml": "97b48ed60aeeed2274e5fc164aca773b7106fe1157752a43a2a393dfb808a230",
+        "crates/withdraw/patches/src/main_patch.nr": "5b925035884f862cc99d057e309692edbbfa5545db8550f57457d822373bb05e",
+        "crates/withdraw/patches/src/main.diff": "832d5d1dc59ab57d6371e5a6f68e5e3d37c101a2209589a56d3ca24031df9ca8",
+        "crates/withdraw/transpile_lampe/withdraw-0.0.0/Extracted.lean": "a173de85d65415ef793e263bba3bcac51a71268f3a10688682b4103098fdae5d",
+        "crates/withdraw/transpile_lampe/withdraw-0.0.0/Extracted/GeneratedTypes.lean": "51655b8077f7ae2cff6b34ca8bf4d9ab7a62be9a2e654f13a482d14583c21c75",
+        "crates/withdraw/transpile_lampe/withdraw-0.0.0/Extracted/Main.lean": "0a637d3f89eebf72d1f50a7148793cd8eece1a768a97c0680e43ee4395e30fb2",
+        "external/poseidon/Nargo.toml": "551d27ec7bf58e6e40896ee424210ac0f3724b29c05068cf34fef3ea8ca1b57a",
+        "external/poseidon/src/lib.nr": "b298dd6b753df0a2946ac2a2c17ac248fa850c022fcc0403751af710aff949a7",
+        "external/poseidon/transpile_lampe/poseidon-0.0.0.lean": "657761dffc5be050457bbb6c8ed072128ac96129f8d9e5742acfe584b2f1cab7",
+        "external/poseidon/transpile_lampe/lakefile.toml": "00404e3ef6286650a846e5fe58b1e8ff6e18280ffac8fd6c0081405584bb2e91",
+        "external/poseidon/src/poseidon/bn254.nr": "3007cd7ed46c89b92d613e5af93f40ab9c9aa76a05ae1b13c39c507a7b342694",
+        "external/poseidon/src/poseidon/mod.nr": "4a5b4fb62780c7effed478529f568fe28ad3e61e4e4fd7767a1b170d4da13ed9",
+        "external/poseidon/src/poseidon/bn254/consts.nr": "0e1ce6ec6ed2ebbab52739ab07a2ab7a9cfb9b479cb012527f5e08447677dfd2",
+        "external/poseidon/src/poseidon/bn254/perm.nr": "1daf55657af0418deb717b74cd45a1a4e9ac9d59678335cf0e677ed8a682be23",
+        "external/poseidon/patches/src/lib_patch.nr": "7b2aa2aa48c82cd754e8a4c738981374ba88f991f49e7430ad7407b6388def08",
+        "external/poseidon/patches/src/lib.diff": "33065c3f728136f46531bf7b906a700c6f64f6e2838294c18a713f25d8eb3d59",
+        "external/poseidon/patches/src/poseidon/mod_patch.nr": "49c9fbc2ac095d30de36e06dc6f654f2aa2eb6ef766f467b1ed0155ae7582613",
+        "external/poseidon/patches/src/poseidon/bn254.diff": "d1f20a92c2f711a847ee34bd151b12583a9160ce9f7c2ad602ac53cc344a99b3",
+        "external/poseidon/patches/src/poseidon/mod.diff": "2b3e352f46e80e10d4318df5f3d65a44a92b37c04753be6f42facc37638a6014",
+        "external/poseidon/patches/src/poseidon/bn254_patch.nr": "2f50a3539c14d8e32dfa6b365fae4f2d5b64e3a3ab5b5adf188d13620b31ccdb",
+        "external/poseidon/patches/src/poseidon/bn254/perm_patch.nr": "bf5839c2780d6348888c15a84a6e73040922c5dfdabae789b68a89cfc883e615",
+        "external/poseidon/patches/src/poseidon/bn254/perm.diff": "9f2b9a1ad112f5080fa1e70b3c4e7a78de3eaf3be25c0ec5f689d13faf3bd038",
+        "external/poseidon/patches/src/poseidon/bn254/consts.diff": "cee907e87c09b2192150ecf383f15f0ac7556bd6f1914158f55f6357e958b5be",
+        "external/poseidon/patches/src/poseidon/bn254/consts_patch.nr": "d1c452948f9367d9b5bab7a5c69820b64310dec312df476d8747fb481245d141",
+        "external/poseidon/transpile_lampe/poseidon-0.0.0/Extracted.lean": "0e9f78ecc748e6e45a736083a57dac0e5f83a6c4ce5af6bb8c321c3fb4dcb77f",
+        "external/poseidon/transpile_lampe/poseidon-0.0.0/Extracted/Lib.lean": "f68f2afd281675ce0cff0d577d7506682ba81133d9accb0a0a5d663b27421fe1",
+        "external/poseidon/transpile_lampe/poseidon-0.0.0/Extracted/GeneratedTypes.lean": "ffd701ea8b9132226b624d88a64d28fcbc5476251eb76f3a987332f8df7aa5d4",
+        "external/poseidon/transpile_lampe/poseidon-0.0.0/Extracted/Poseidon/Mod.lean": "1c9524c35694422d397e726112d51134cf59601437612b6ed6a52a7ba8a043bd",
+        "external/poseidon/transpile_lampe/poseidon-0.0.0/Extracted/Poseidon/Bn254.lean": "ec77b194e18c927660a50d7dacf8e425f8969865caed890562923d8100e50da6",
+        "external/poseidon/transpile_lampe/poseidon-0.0.0/Extracted/Poseidon/Bn254/Consts.lean": "98b8efeed9472ea4f9dbc1c05041d7e00d66857a81ea8efcc2c5385870df58a7",
+        "external/poseidon/transpile_lampe/poseidon-0.0.0/Extracted/Poseidon/Bn254/Perm.lean": "6defb77a282f10f2825c52bb7a8c5ac6283c2c55f5c995f57806e7c09f7135d4"
       }
     }
   }

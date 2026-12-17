@@ -1,0 +1,9 @@
+[package]
+name = "signal"
+type = "bin"
+authors = ["Magamedrasul Ibragimov <curryrasul@gmail.com>"]
+
+[dependencies]
+# * reason: The original stdlib hash moved to a separate package.
+# equivalence argument: Bind the same three fixed arities to the shared pinned implementation.
+poseidon = { path = "../../external/poseidon" }

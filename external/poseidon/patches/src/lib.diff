@@ -1,0 +1,15 @@
+rln.nr Lampe patch file lib.nr
+Original: https://github.com/noir-lang/poseidon/blob/5be402ab30b42eca62634a60725cdb3ba55a2482/src/lib.nr
+Lampe https://github.com/PlanetMacro/lampe/tree/f95ffc03fa5d01b148a14c1e3fa0e7897f8db9e4 | Noir https://github.com/noir-lang/noir/tree/74d6be658e1ad252f87943292ba09bdd4da80bd4 | Lean https://github.com/leanprover/lean4/tree/v4.29.1
+--- a/src/lib.nr
++++ b/src/lib.nr
+@@ -1,7 +1,3 @@
+ pub mod poseidon;
+-pub mod poseidon2;
+-
+-mod bench;
+-mod tests;
+-
+-pub use std::hash::poseidon2_permutation;
++// * reason: Unused large constants exceed Lean elaboration limits. Restrict the dependency closure.
++// equivalence argument: The entries only reach fixed input lengths 1, 2 and 3. No removed item is referenced.

@@ -8,12 +8,12 @@ The [build record](build-parameters.json) identifies the source revision, packag
 
 ## Prerequisites
 
-Use Git (`git --version`) for source inspection. No compiler is needed for this revision.
+Use Git, Bash, Python 3.12, Rust 1.90.0 and Lean 4.29.1. Check with `git --version`, `bash --version`, `python3 --version`, `cargo +1.90.0 --version` and `lean --version`. The [toolchain](lean-toolchain) and [manifest](lake-manifest.json) pin Lean and its dependencies.
 
 Check availability and compare the installed versions with those pins before replay. If a required tool is missing or mismatched, tell the user which version is needed, give the applicable installation or selection command, and ask them to install or select it before continuing.
 
 ## Replay
 
-This revision contains the selected Noir source and has no Lean proofs to replay yet.
+Run `bash helper/global/replay.sh` from this root. It fetches pinned Lampe and dependencies over HTTPS, applies diffs to staged copies, compares generated files and builds both entries. Exit zero confirms compilation only. Proofs are pending.
 
 Use the scoped command for the proof under review. Reserve the clean full replay for final verification. Tracked sources and pinned dependencies must suffice in a new checkout. The replay may create ignored local directories under `.agent/` and `helper/local/`.

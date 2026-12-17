@@ -1,0 +1,17 @@
+name = "RLN"
+defaultTargets = ["signal-0.0.0", "withdraw-0.0.0"]
+[[require]]
+name = "Lampe"
+path = ".agent/v001/cache/lampe/Lampe"
+[[require]]
+name = "std-1.0.0-beta.14"
+path = ".agent/v001/cache/lampe/stdlib/lampe"
+[[require]]
+name = "poseidon-0.0.0"
+path = "external/poseidon/transpile_lampe"
+[[require]]
+name = "signal-0.0.0"
+path = "crates/signal/transpile_lampe"
+[[require]]
+name = "withdraw-0.0.0"
+path = "crates/withdraw/transpile_lampe"
