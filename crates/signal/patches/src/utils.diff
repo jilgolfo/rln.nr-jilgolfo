@@ -1,0 +1,24 @@
+rln.nr Lampe patch file utils.nr
+Original: ../rln.nr-jilgolfo/crates/signal/src/utils.nr at f48fc4455a643ec4772fa8e41ae99582e41110cb
+Lampe https://github.com/PlanetMacro/lampe/tree/f95ffc03fa5d01b148a14c1e3fa0e7897f8db9e4 | Noir https://github.com/noir-lang/noir/tree/74d6be658e1ad252f87943292ba09bdd4da80bd4 | Lean https://github.com/leanprover/lean4/tree/v4.29.1
+--- a/src/utils.nr
++++ b/src/utils.nr
+@@ -1,4 +1,6 @@
+-use std::hash::poseidon::bn254::hash_2;
++// * reason: The Lampe Noir frontend lacks the former standard module.
++// equivalence argument: The isolated BN254 hash has the same state, rounds and constants as beta.3.
++use poseidon::poseidon::bn254::hash_2;
+ 
+ use crate::DEPTH;
+ 
+@@ -9,7 +11,9 @@
+     for i in 0..n {
+         let is_right = (path_indices[i] == 1) as bool;
+         let nodes = [current, siblings[i]];
+-        let (hash_left, hash_right) = (nodes[is_right as u8], nodes[1 - is_right as u8]);
++        // * reason: The current frontend requires u32 indices.
++        // equivalence argument: A Boolean and its complement are 0 and 1 in either width.
++        let (hash_left, hash_right) = (nodes[is_right as u32], nodes[1 - is_right as u32]);
+         current = hash_2([hash_left, hash_right]);
+     };
+ 

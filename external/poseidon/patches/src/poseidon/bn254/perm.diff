@@ -1,0 +1,101 @@
+rln.nr Lampe patch file perm.nr
+Original: https://github.com/noir-lang/poseidon/blob/5be402ab30b42eca62634a60725cdb3ba55a2482/src/poseidon/bn254/perm.nr
+Lampe https://github.com/PlanetMacro/lampe/tree/f95ffc03fa5d01b148a14c1e3fa0e7897f8db9e4 | Noir https://github.com/noir-lang/noir/tree/74d6be658e1ad252f87943292ba09bdd4da80bd4 | Lean https://github.com/leanprover/lean4/tree/v4.29.1
+--- a/src/poseidon/bn254/perm.nr
++++ b/src/poseidon/bn254/perm.nr
+@@ -23,93 +23,5 @@
+     state
+ }
+ 
+-#[field(bn254)]
+-pub fn x5_5(mut state: [Field; 5]) -> [Field; 5] {
+-    state = permute(consts::x5_5_config(), state);
+-
+-    state
+-}
+-
+-#[field(bn254)]
+-pub fn x5_6(mut state: [Field; 6]) -> [Field; 6] {
+-    state = permute(consts::x5_6_config(), state);
+-
+-    state
+-}
+-
+-#[field(bn254)]
+-pub fn x5_7(mut state: [Field; 7]) -> [Field; 7] {
+-    state = permute(consts::x5_7_config(), state);
+-
+-    state
+-}
+-
+-#[field(bn254)]
+-pub fn x5_8(mut state: [Field; 8]) -> [Field; 8] {
+-    state = permute(consts::x5_8_config(), state);
+-
+-    state
+-}
+-
+-#[field(bn254)]
+-pub fn x5_9(mut state: [Field; 9]) -> [Field; 9] {
+-    state = permute(consts::x5_9_config(), state);
+-
+-    state
+-}
+-
+-#[field(bn254)]
+-pub fn x5_10(mut state: [Field; 10]) -> [Field; 10] {
+-    state = permute(consts::x5_10_config(), state);
+-
+-    state
+-}
+-
+-#[field(bn254)]
+-pub fn x5_11(mut state: [Field; 11]) -> [Field; 11] {
+-    state = permute(consts::x5_11_config(), state);
+-
+-    state
+-}
+-
+-#[field(bn254)]
+-pub fn x5_12(mut state: [Field; 12]) -> [Field; 12] {
+-    state = permute(consts::x5_12_config(), state);
+-
+-    state
+-}
+-
+-#[field(bn254)]
+-pub fn x5_13(mut state: [Field; 13]) -> [Field; 13] {
+-    state = permute(consts::x5_13_config(), state);
+-
+-    state
+-}
+-
+-#[field(bn254)]
+-pub fn x5_14(mut state: [Field; 14]) -> [Field; 14] {
+-    state = permute(consts::x5_14_config(), state);
+-
+-    state
+-}
+-
+-#[field(bn254)]
+-pub fn x5_15(mut state: [Field; 15]) -> [Field; 15] {
+-    state = permute(consts::x5_15_config(), state);
+-
+-    state
+-}
+-
+-#[field(bn254)]
+-pub fn x5_16(mut state: [Field; 16]) -> [Field; 16] {
+-    state = permute(consts::x5_16_config(), state);
+-
+-    state
+-}
+-
+-#[field(bn254)]
+-pub fn x5_17(mut state: [Field; 17]) -> [Field; 17] {
+-    state = permute(consts::x5_17_config(), state);
+-
+-    state
+-}
++// * reason: Unused large constants exceed Lean elaboration limits. Restrict the dependency closure.
++// equivalence argument: The entries only reach fixed input lengths 1, 2 and 3. No removed item is referenced.
