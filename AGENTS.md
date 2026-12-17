@@ -14,6 +14,6 @@ Check availability and compare the installed versions with those pins before rep
 
 ## Replay
 
-Run `bash helper/global/replay.sh` from this root. It fetches pinned Lampe and dependencies over HTTPS, applies diffs to staged copies, compares generated files and builds both entries. Exit zero confirms compilation only. Proofs are pending.
+Run `bash helper/global/replay.sh` from this root. It fetches pinned Lampe and dependencies over HTTPS, applies diffs to staged copies, compares generated files and builds both entries. Then run `python3 helper/global/proofs.py crates/signal/proofs/satisfiability/theorem.lean` for one proof or `python3 helper/global/proofs.py` for all. Exit zero confirms Lean compilation. Read the adjacent trust boundaries for the exact results.
 
 Use the scoped command for the proof under review. Reserve the clean full replay for final verification. Tracked sources and pinned dependencies must suffice in a new checkout. The replay may create ignored local directories under `.agent/` and `helper/local/`.

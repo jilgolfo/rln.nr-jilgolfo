@@ -33,7 +33,17 @@
           "compilation": "passed",
           "extraction": "regenerated and compared",
           "original_compile_error": "missing std::hash::poseidon, u8 index",
-          "proof_status": "pending"
+          "proof_status": "satisfiability verified",
+          "satisfiability": {
+            "status": "verified",
+            "theorem": "crates/signal/proofs/satisfiability/theorem.lean",
+            "trust": "crates/signal/proofs/satisfiability/TRUSTBOUNDARY.md",
+            "declaration": "RLN.Signal.satisfiable",
+            "candidate": "crates/signal/proofs/satisfiability/Candidate.lean",
+            "fixed_assignments": {},
+            "kernel_names": 152,
+            "command": "python3 helper/global/proofs.py crates/signal/proofs/satisfiability/theorem.lean"
+          }
         },
         "withdraw": {
           "package": "crates/withdraw",
@@ -44,7 +54,17 @@
           "compilation": "passed",
           "extraction": "regenerated and compared",
           "original_compile_error": "missing std::hash::poseidon",
-          "proof_status": "pending"
+          "proof_status": "satisfiability verified",
+          "satisfiability": {
+            "status": "verified",
+            "theorem": "crates/withdraw/proofs/satisfiability/theorem.lean",
+            "trust": "crates/withdraw/proofs/satisfiability/TRUSTBOUNDARY.md",
+            "declaration": "RLN.Withdraw.satisfiable",
+            "candidate": "crates/withdraw/proofs/satisfiability/Candidate.lean",
+            "fixed_assignments": {},
+            "kernel_names": 152,
+            "command": "python3 helper/global/proofs.py crates/withdraw/proofs/satisfiability/theorem.lean"
+          }
         }
       },
       "transpiler": "Lampe",
@@ -118,7 +138,9 @@
         "external/poseidon/transpile_lampe/poseidon-0.0.0/Extracted/Poseidon/Bn254.lean": "ec77b194e18c927660a50d7dacf8e425f8969865caed890562923d8100e50da6",
         "external/poseidon/transpile_lampe/poseidon-0.0.0/Extracted/Poseidon/Bn254/Consts.lean": "98b8efeed9472ea4f9dbc1c05041d7e00d66857a81ea8efcc2c5385870df58a7",
         "external/poseidon/transpile_lampe/poseidon-0.0.0/Extracted/Poseidon/Bn254/Perm.lean": "6defb77a282f10f2825c52bb7a8c5ac6283c2c55f5c995f57806e7c09f7135d4"
-      }
+      },
+      "proof_replay": "python3 helper/global/proofs.py",
+      "nargo_reference_sha256": "7f8e010bdeac7a11ef7c5d73bf3470c6fdcefdb851849654dea482ca33ff376d"
     }
   }
 }
