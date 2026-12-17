@@ -4,34 +4,38 @@
 
 ## Claim
 
-For every public x and private w, **Counter range**<br>$`S(x,w)\Rightarrow`$<br>$`\exists t,\;[m]_{32}=[m]\land [L]_{32}=[L]\land [m]_{32}\lt [L]_{32}`$.
+For every public x and private w, **Counter range**<br>$`S(x,w)\Rightarrow`$<br>$`\exists t,\;[m]_{32}=[m]\land [L]_{32}=[L]\land [m]_{32}\lt [L]_{32}`$
 
 ## Checked declaration
 
-No checked theorem is available.
+[RLN.Signal.property_7](theorem_7.lean#L8) takes a valid assignment `hs` for [signal](../../src/main.nr#L15-L42). No hash hypothesis enters this local result.
 
 ## Case analysis
 
-| Part of the claim | State | Lean result | Circuit code | Enforced outside the circuit |
-| --- | --- | --- | --- | --- |
-| Counter range | proof open | none | [main](../../src/main.nr#L15-L42) | none found |
-
-Counter range still needs a completeness proof.
+Both words equal the supplied representatives by strict order and the limit bound. [The actual helper](../../../../shared_proof_support/Hashes.lean#L62-L76) therefore succeeds, including at the largest valid ID for each limit. [Joint acceptance](../property_12/theorem_12.lean#L8) separately uses Poseidon.
 
 ## Circuit trust boundary
 
-[Extraction assumptions](../../transpile_lampe/TRUSTBOUNDARY.md) remain unresolved.
+- **Downstream use** · [unresolved]
+
+  The verifier must bind signal and epoch context, clients must recognize the root and the application must track nullifiers and distinct interpolation coordinates. The user must sample a random secret. [Integration requirements](../../specification/SPECIFICATION.md#12-external-verification-requirements) apply outside the theorem. No caller implementation is present.
 
 <details>
 <summary>Compiler assumptions</summary>
 
-Kernel dependencies await a checked theorem.
+The kernel inventory for `RLN.Signal.property_7` has 152 distinct names. [102 environment and 46 field certificate decisions](../../../../ENVIRONMENT.md) enter through the [full call and BN254 parameter](../../../../shared_proof_support/satisfiability/Returns.lean#L8-L54). Their execution and [Noir correspondence](../../transpile_lampe/TRUSTBOUNDARY.md) remain unresolved.
+
+- `RLN.Signal.uniqueLT._native.native_decide.ax_1_1` · [unresolved]
+
+  [Native computation](../../../../shared_proof_support/Hashes.lean#L65) requires faithful compilation and execution.
 
 </details>
 
 <details>
 <summary>Lean standard assumptions</summary>
 
-Kernel dependencies await a checked theorem.
+- `propext`, `Classical.choice`, `Quot.sound` · [resolved]
+
+  The agent review accepts these foundations for logical extensionality, classical witnesses and finite-map quotients in the [entry](../../transpile_lampe/TRUSTBOUNDARY.md) and [heap semantics](../../../../shared_proof_support/satisfiability/Core.lean#L9-L84).
 
 </details>

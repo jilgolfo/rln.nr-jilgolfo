@@ -4,34 +4,50 @@
 
 ## Claim
 
-For every public x and private w, **Nullifier**<br>$`S(x,w)\Rightarrow`$<br>$`\exists t,\;n=H_1(a(t))`$.
+For every public x and private w, **Nullifier**<br>$`S(x,w)\Rightarrow`$<br>$`\exists t,\;n=H_1(a(t))`$<br>Assumes `Hashes` for Poseidon.
 
 ## Checked declaration
 
-No checked theorem is available.
+[RLN.Signal.property_11](theorem_11.lean#L8) takes a valid assignment `hs` for [signal](../../src/main.nr#L15-L42). It also requires the primitive contract `h`.
 
 ## Case analysis
 
-| Part of the claim | State | Lean result | Circuit code | Enforced outside the circuit |
-| --- | --- | --- | --- | --- |
-| Nullifier | proof open | none | [main](../../src/main.nr#L15-L42) | none found |
-
-Nullifier still needs a completeness proof.
+Take the share slope as the trace value. Its unary hash gives the assigned nullifier in the same execution. [Entry steps](../Characterization.lean#L12-L45) use the [stateful fold](../Fold.lean#L52) and [comparison](../../../../shared_proof_support/Hashes.lean#L67-L76). The local [word](../property_7/theorem_7.lean#L8) and [selector](../property_8/theorem_8.lean#L8) constructions survive without the premise. If the contract fails, the universal hash-dependent conclusion is unestablished.
 
 ## Circuit trust boundary
 
-[Extraction assumptions](../../transpile_lampe/TRUSTBOUNDARY.md) remain unresolved.
+- **Poseidon contract** · [unresolved]
+
+  The premise [`h : Hashes`](../../../../shared_proof_support/Hashes.lean#L10-L22) requires each extracted primitive in this entry environment to succeed and give exactly the [independent permutation](../../../../shared_proof_support/Ideal.lean) for all field inputs and admissible heaps. This covers one, two and three inputs, with preservation of the live accumulator for a pair. The [primitive source](../../../../external/poseidon/src/poseidon/bn254.nr#L15-L43), [protocol convention](../../specification/SPECIFICATION.md#32-poseidon) and [concrete execution](../satisfiability/theorem.lean#L12) support this interpretation. The universal implementation proof remains open. This premise imposes no encoding or entry acceptance condition.
+
+- **Downstream use** · [unresolved]
+
+  The verifier must bind signal and epoch context, clients must recognize the root and the application must track nullifiers and distinct interpolation coordinates. The user must sample a random secret. [Integration requirements](../../specification/SPECIFICATION.md#12-external-verification-requirements) apply outside the theorem. No caller implementation is present.
 
 <details>
 <summary>Compiler assumptions</summary>
 
-Kernel dependencies await a checked theorem.
+The kernel inventory for `RLN.Signal.property_11` has 154 distinct names. [102 environment and 46 field certificate decisions](../../../../ENVIRONMENT.md) enter through the [full call and BN254 parameter](../../../../shared_proof_support/satisfiability/Returns.lean#L8-L54). Their execution and [Noir correspondence](../../transpile_lampe/TRUSTBOUNDARY.md) remain unresolved.
+
+- `RLN.Signal.uniqueFold._native.native_decide.ax_1_1` · [unresolved]
+
+  [Native computation](../../../../crates/signal/proofs/Fold.lean#L22) requires faithful compilation and execution.
+
+- `RLN.Signal.uniqueLT._native.native_decide.ax_1_1` · [unresolved]
+
+  [Native computation](../../../../shared_proof_support/Hashes.lean#L65) requires faithful compilation and execution.
+
+- `RLN.Signal.uniqueMain._native.native_decide.ax_1_1` · [unresolved]
+
+  [Native computation](../../../../crates/signal/proofs/Characterization.lean#L8) requires faithful compilation and execution.
 
 </details>
 
 <details>
 <summary>Lean standard assumptions</summary>
 
-Kernel dependencies await a checked theorem.
+- `propext`, `Classical.choice`, `Quot.sound` · [resolved]
+
+  The agent review accepts these foundations for logical extensionality, classical witnesses and finite-map quotients in the [entry](../../transpile_lampe/TRUSTBOUNDARY.md) and [heap semantics](../../../../shared_proof_support/satisfiability/Core.lean#L9-L84).
 
 </details>

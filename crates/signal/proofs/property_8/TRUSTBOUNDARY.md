@@ -4,34 +4,34 @@
 
 ## Claim
 
-For every public x and private w, **Binary path**<br>$`S(x,w)\Rightarrow`$<br>$`\exists t,\;\forall i\lt16,\ j_i(t)=[d_i]\land j_i(t)\in\{0,1\}`$.
+For every public x and private w, **Binary path**<br>$`S(x,w)\Rightarrow`$<br>$`\exists t,\;\forall i\lt16,\ j_i(t)=[d_i]\land j_i(t)\in\{0,1\}`$
 
 ## Checked declaration
 
-No checked theorem is available.
+[RLN.Signal.property_8](theorem_8.lean#L8) takes a valid assignment `hs` for [signal](../../src/main.nr#L15-L42). No hash hypothesis enters this local result.
 
 ## Case analysis
 
-| Part of the claim | State | Lean result | Circuit code | Enforced outside the circuit |
-| --- | --- | --- | --- | --- |
-| Binary path | proof open | none | [main](../../src/main.nr#L15-L42) | none found |
-
-Binary path still needs a completeness proof.
+[All sixteen selectors](../Characterization.lean#L62-L69) equal the supplied bits. These selectors form the local trace. The [fold](../Fold.lean#L52) consumes them in the composed execution. [Joint acceptance](../property_12/theorem_12.lean#L8) separately uses Poseidon.
 
 ## Circuit trust boundary
 
-[Extraction assumptions](../../transpile_lampe/TRUSTBOUNDARY.md) remain unresolved.
+- **Downstream use** · [unresolved]
+
+  The verifier must bind signal and epoch context, clients must recognize the root and the application must track nullifiers and distinct interpolation coordinates. The user must sample a random secret. [Integration requirements](../../specification/SPECIFICATION.md#12-external-verification-requirements) apply outside the theorem. No caller implementation is present.
 
 <details>
 <summary>Compiler assumptions</summary>
 
-Kernel dependencies await a checked theorem.
+The kernel inventory for `RLN.Signal.property_8` has 49 distinct names. [46 field certificate decisions](../../../../ENVIRONMENT.md) enter through the [full call and BN254 parameter](../../../../shared_proof_support/satisfiability/Returns.lean#L8-L54). Their execution and [Noir correspondence](../../transpile_lampe/TRUSTBOUNDARY.md) remain unresolved.
 
 </details>
 
 <details>
 <summary>Lean standard assumptions</summary>
 
-Kernel dependencies await a checked theorem.
+- `propext`, `Classical.choice`, `Quot.sound` · [resolved]
+
+  The agent review accepts these foundations for logical extensionality, classical witnesses and finite-map quotients in the [entry](../../transpile_lampe/TRUSTBOUNDARY.md) and [heap semantics](../../../../shared_proof_support/satisfiability/Core.lean#L9-L84).
 
 </details>
