@@ -4743,7 +4743,184 @@
           "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_835945042244614951780389953367877943453916927241._native.native_decide.ax_1_4",
           "_private.Lampe.Crypto.Secp256r1.Prime.0.Lampe.Crypto.Secp256r1.prime_835945042244614951780389953367877943453916927241._native.native_decide.ax_1_5",
           "propext"
+        ],
+        "\u00absignal-0.0.0::utils::compute_merkle_root\u00bb": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "\u00absignal-0.0.0::utils::less_than\u00bb": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "\u00absignal-0.0.0::DEPTH\u00bb": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "\u00absignal-0.0.0::main\u00bb": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "\u00abwithdraw-0.0.0::main\u00bb": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "\u00abposeidon-0.0.0::poseidon::config\u00bb": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "\u00abposeidon-0.0.0::poseidon::permute\u00bb": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "\u00abposeidon-0.0.0::poseidon::apply_matrix\u00bb": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "\u00abposeidon-0.0.0::poseidon::sigma\u00bb": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "\u00abposeidon-0.0.0::poseidon::bn254::hash_1\u00bb": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "\u00abposeidon-0.0.0::poseidon::bn254::hash_2\u00bb": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "\u00abposeidon-0.0.0::poseidon::bn254::hash_3\u00bb": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "\u00abposeidon-0.0.0::poseidon::bn254::consts::alpha\u00bb": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "\u00abposeidon-0.0.0::poseidon::bn254::consts::x5_2_config\u00bb": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "\u00abposeidon-0.0.0::poseidon::bn254::consts::x5_3_config\u00bb": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "\u00abposeidon-0.0.0::poseidon::bn254::consts::x5_4_config\u00bb": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "\u00abposeidon-0.0.0::poseidon::bn254::perm::x5_2\u00bb": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "\u00abposeidon-0.0.0::poseidon::bn254::perm::x5_3\u00bb": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "\u00abposeidon-0.0.0::poseidon::bn254::perm::x5_4\u00bb": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "\u00abstd-1.0.0-beta.14::field::pow_32\u00bb": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "\u00abstd-1.0.0-beta.14::field::to_le_bits\u00bb": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
         ]
+      },
+      "finalization": {
+        "revision": "cf96b638299d9ba9051170bc2e26458370a43a78",
+        "status": "passed",
+        "configuration": "v001",
+        "commands": [
+          "bash helper/global/replay.sh",
+          "python3 helper/global/proofs.py"
+        ],
+        "platform": "x86_64-linux",
+        "settings": {
+          "LEAN_NUM_THREADS": 6,
+          "rust_jobs": 6,
+          "stack_KiB": 65536
+        },
+        "reuse": "Pinned Lampe, Rust, Lean standard library and locked Lake dependencies. No generated project or proof objects reused.",
+        "verified": "Regenerated two entries and shared Poseidon, compared generated files, compiled 17 translation files and 43 proof and support files. Lean.collectAxioms matched all named roots without sorryAx.",
+        "kernel_roots": 52,
+        "entry_satisfiability_theorems": 2,
+        "property_theorems": 19,
+        "property_files": 18,
+        "additional_support_roots": 7,
+        "translation_and_runtime_roots": 24,
+        "dispositions": {
+          "signal": {
+            "soundness": {
+              "pending": 0,
+              "partially verified": 0,
+              "verified (logical assumptions)": 3,
+              "verified": 0,
+              "disproven": 3
+            },
+            "completeness": {
+              "pending": 0,
+              "partially verified": 0,
+              "verified (logical assumptions)": 4,
+              "verified": 2,
+              "disproven": 0
+            }
+          },
+          "withdraw": {
+            "soundness": {
+              "pending": 0,
+              "partially verified": 0,
+              "verified (logical assumptions)": 1,
+              "verified": 0,
+              "disproven": 2
+            },
+            "completeness": {
+              "pending": 0,
+              "partially verified": 0,
+              "verified (logical assumptions)": 2,
+              "verified": 1,
+              "disproven": 0
+            }
+          }
+        },
+        "tools": {
+          "lampe": "f95ffc03fa5d01b148a14c1e3fa0e7897f8db9e4",
+          "upstream": "https://github.com/PlanetMacro/lampe.git",
+          "rust": "1.90.0",
+          "lean": "v4.29.1",
+          "lean_commit": "f72c35b3f637c8c6571d353742168ab66cc22c00",
+          "noir_frontend": "74d6be658e1ad252f87943292ba09bdd4da80bd4",
+          "stdlib": "stdlib/lampe/std-1.0.0-beta.14",
+          "reference_noir": "ceaa1986628197bd1170147f6a07f0f98d21030a",
+          "reference_release": "v1.0.0-beta.3",
+          "reference_basis": "Unpinned checkout. Historical compiler supporting both original imports and indices.",
+          "field": "BN254 scalar",
+          "lake_lock": "lake-manifest.json"
+        },
+        "claim_fingerprint": "4a7ce32a3536b48b21d85246c4a6aecdd7d9a5d222666da96116511ca2fc29a0"
       }
     }
   }
