@@ -32,7 +32,7 @@ The [honest assignment](../proofs/Honest.lean#L4) satisfies every ideal clause i
 | ID | Row | Ideal clause | Clause that the circuit meets | What an attacker is free to do | Cause | Evidence |
 | --- | --- | --- | --- | --- | --- | --- |
 | W1 | [P1.1](PROPOSITIONS.md#soundness-propositions) | [Canonical 160-bit address](SPECIFICATION.md#p-1) | None. [Any scalar can replace the address](../proofs/Binding.lean#L7-L10) in R. | Supply a value that would alias a recipient after truncation. | refuted | [Counterexample](../proofs/property_1/theorem_1.lean#L8) · [Inputs](../proofs/Examples.lean) |
-| W-all | [P-shared.1](PROPOSITIONS.md#soundness-propositions) | R implies S | Composition under investigation | Violate the clauses above | refuted | [Refutation](../proofs/property_3/theorem_3.lean#L8) |
+| W-all | [P-shared.1](PROPOSITIONS.md#soundness-propositions) | R implies S | [Exactly the secret commitment, no recipient bound](../../../shared_proof_support/Hashes.lean#L45-L46) under Unary | Choose an out-of-range address | refuted | [Inputs](../proofs/Examples.lean) · [Refutation](../proofs/property_3/theorem_3.lean#L8) |
 
 ## 4. Corrections of this specification
 

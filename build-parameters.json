@@ -292,10 +292,16 @@
           "Q-shared.1": {
             "file_id": 12,
             "direction": "completeness",
-            "claim": "**Composition**<br>$`S(x,w)\\Rightarrow`$<br>$`R(x,w)`$",
+            "claim": "**Composition**<br>$`S(x,w)\\Rightarrow`$<br>$`R(x,w)`$<br>Assumes `Hashes` for Poseidon.",
             "theorem": "crates/signal/proofs/property_12/theorem_12.lean",
             "trust": "crates/signal/proofs/property_12/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified (logical assumptions)",
+            "case": "Check the universal Poseidon contract `Hashes` for composition.",
+            "premise": "h : Hashes (env false)",
+            "declarations": [
+              "RLN.Signal.property_12"
+            ],
+            "line": 8
           }
         },
         "withdraw": {
@@ -366,10 +372,16 @@
           "Q-shared.1": {
             "file_id": 6,
             "direction": "completeness",
-            "claim": "**Composition**<br>$`S(x,w)\\Rightarrow`$<br>$`R(x,w)`$",
+            "claim": "**Composition**<br>$`S(x,w)\\Rightarrow`$<br>$`R(x,w)`$<br>Assumes `Unary` for Poseidon.",
             "theorem": "crates/withdraw/proofs/property_6/theorem_6.lean",
             "trust": "crates/withdraw/proofs/property_6/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "verified (logical assumptions)",
+            "case": "Check the universal Poseidon contract `Unary` for composition.",
+            "premise": "h : Unary (env true)",
+            "declarations": [
+              "RLN.Withdraw.property_6"
+            ],
+            "line": 8
           }
         }
       },
@@ -383,9 +395,9 @@
             "disproven": 3
           },
           "completeness": {
-            "pending": 1,
+            "pending": 0,
             "partially verified": 0,
-            "verified (logical assumptions)": 3,
+            "verified (logical assumptions)": 4,
             "verified": 2,
             "disproven": 0
           }
@@ -399,9 +411,9 @@
             "disproven": 2
           },
           "completeness": {
-            "pending": 1,
+            "pending": 0,
             "partially verified": 0,
-            "verified (logical assumptions)": 1,
+            "verified (logical assumptions)": 2,
             "verified": 1,
             "disproven": 0
           }
@@ -411,11 +423,11 @@
         "signal": [
           "| W1 | [P1.1](PROPOSITIONS.md#soundness-propositions) | [Original ID below limit and both fit 32 bits](SPECIFICATION.md#p-1) | Under [Hashes](../../../shared_proof_support/Hashes.lean#L14-L22), [the low 32 bits of the ID are below the original limit](../proofs/Retained.lean#L5-L9). Dropping only the limit cap [fails](../proofs/Examples.lean#L15-L18). | Use an extra ID at a fixed root and limit. [The limit itself can also exceed 32 bits](../proofs/property_1/theorem_1.lean#L11) | refuted | [Counterexample](../proofs/property_1/theorem_1.lean#L8) \u00b7 [Inputs](../proofs/Examples.lean) |",
           "| W2 | [P2.1](PROPOSITIONS.md#soundness-propositions) | [Each direction is zero or one](SPECIFICATION.md#p-2) | Under [Hashes](../../../shared_proof_support/Hashes.lean#L14-L22), [some binary path gives this root with the same leaf and siblings](../proofs/Retained.lean#L12-L21). | Supply two in place of zero without changing the root. | refuted | [Counterexample](../proofs/property_2/theorem_2.lean#L8) \u00b7 [Inputs](../proofs/Examples.lean) |",
-          "| W-all | [P-shared.1](PROPOSITIONS.md#soundness-propositions) | R implies S | Composition under investigation | Violate the clauses above | refuted | [Refutation](../proofs/property_6/theorem_6.lean#L8) |"
+          "| W-all | [P-shared.1](PROPOSITIONS.md#soundness-propositions) | R implies S | [W1, W2 and P3 through P5 on the same assignment](../proofs/Retained.lean#L12-L21) under Hashes | Use additional IDs or a nonbinary path | refuted | [Inputs](../proofs/Examples.lean) \u00b7 [Refutation](../proofs/property_6/theorem_6.lean#L8) |"
         ],
         "withdraw": [
           "| W1 | [P1.1](PROPOSITIONS.md#soundness-propositions) | [Canonical 160-bit address](SPECIFICATION.md#p-1) | None. [Any scalar can replace the address](../proofs/Binding.lean#L7-L10) in R. | Supply a value that would alias a recipient after truncation. | refuted | [Counterexample](../proofs/property_1/theorem_1.lean#L8) \u00b7 [Inputs](../proofs/Examples.lean) |",
-          "| W-all | [P-shared.1](PROPOSITIONS.md#soundness-propositions) | R implies S | Composition under investigation | Violate the clauses above | refuted | [Refutation](../proofs/property_3/theorem_3.lean#L8) |"
+          "| W-all | [P-shared.1](PROPOSITIONS.md#soundness-propositions) | R implies S | [Exactly the secret commitment, no recipient bound](../../../shared_proof_support/Hashes.lean#L45-L46) under Unary | Choose an out-of-range address | refuted | [Inputs](../proofs/Examples.lean) \u00b7 [Refutation](../proofs/property_3/theorem_3.lean#L8) |"
         ]
       }
     }

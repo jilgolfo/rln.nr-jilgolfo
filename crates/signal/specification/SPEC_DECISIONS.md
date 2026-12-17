@@ -40,7 +40,7 @@ The [honest assignment](../proofs/Honest.lean#L4) satisfies every ideal clause i
 | --- | --- | --- | --- | --- | --- | --- |
 | W1 | [P1.1](PROPOSITIONS.md#soundness-propositions) | [Original ID below limit and both fit 32 bits](SPECIFICATION.md#p-1) | Under [Hashes](../../../shared_proof_support/Hashes.lean#L14-L22), [the low 32 bits of the ID are below the original limit](../proofs/Retained.lean#L5-L9). Dropping only the limit cap [fails](../proofs/Examples.lean#L15-L18). | Use an extra ID at a fixed root and limit. [The limit itself can also exceed 32 bits](../proofs/property_1/theorem_1.lean#L11) | refuted | [Counterexample](../proofs/property_1/theorem_1.lean#L8) · [Inputs](../proofs/Examples.lean) |
 | W2 | [P2.1](PROPOSITIONS.md#soundness-propositions) | [Each direction is zero or one](SPECIFICATION.md#p-2) | Under [Hashes](../../../shared_proof_support/Hashes.lean#L14-L22), [some binary path gives this root with the same leaf and siblings](../proofs/Retained.lean#L12-L21). | Supply two in place of zero without changing the root. | refuted | [Counterexample](../proofs/property_2/theorem_2.lean#L8) · [Inputs](../proofs/Examples.lean) |
-| W-all | [P-shared.1](PROPOSITIONS.md#soundness-propositions) | R implies S | Composition under investigation | Violate the clauses above | refuted | [Refutation](../proofs/property_6/theorem_6.lean#L8) |
+| W-all | [P-shared.1](PROPOSITIONS.md#soundness-propositions) | R implies S | [W1, W2 and P3 through P5 on the same assignment](../proofs/Retained.lean#L12-L21) under Hashes | Use additional IDs or a nonbinary path | refuted | [Inputs](../proofs/Examples.lean) · [Refutation](../proofs/property_6/theorem_6.lean#L8) |
 
 ## 4. Corrections of this specification
 
