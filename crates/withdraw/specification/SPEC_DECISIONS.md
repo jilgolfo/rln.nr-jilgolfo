@@ -23,7 +23,10 @@ An agent wrote this record. No person confirmed a decision unless its row says s
 
 **Readings compared**
 
-Pending.
+| D1 | Reading | Soundness | Completeness |
+| --- | --- | --- | --- |
+| P1.1 and Q1.1 | (a) Canonical, adopted | Fails on [the first out-of-range value](../proofs/Examples.lean#L3-L7). | [Local encoding](../proofs/property_4/theorem_4.lean#L8) and [full execution](../proofs/property_6/theorem_6.lean#L8) under Unary. |
+| Recipient condition and composition | (b) Any scalar | [Only the commitment is required](../../../shared_proof_support/Hashes.lean#L45-L46) under Unary. | [Every address works](../../../shared_proof_support/Hashes.lean#L45-L46) under Unary. |
 
 ## 3. Left out of the ideal specification
 
