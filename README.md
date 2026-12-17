@@ -1,6 +1,6 @@
-# {{Component name}}
+# Rate-limiting nullifier circuits
 
-## {{Project name}}
+## rln.nr · agent review
 
 ## Table of Contents
 
@@ -15,136 +15,113 @@
 - [Formal Verification](#formal-verification)
   - [Regeneration](#regeneration)
   - [Circuits](#circuits)
-    - [{{Circuit name}}](#{{circuit-heading-fragment}})
+    - [signal](#signal)
+    - [withdraw](#withdraw)
 - [Our Methodology](#our-methodology)
 
 # Overview
 
 ## Background
 
-{{In one short paragraph, explain in plain language what the protocol does for its users.}}
+RLN lets a registered user signal anonymously within an allowance. A repeated counter can reveal misuse. A separate withdrawal circuit computes the identity commitment for a supplied secret.
 
-{{Briefly describe the formal verification work performed and what the proofs checked. Attribute the work to the team identified in the project record.}}
-
-In this branch of {{Project name}}, we aim to prove soundness and completeness for the circuits in scope. {{If the project owner supplied a formal specification, link it and state that both claims are derived from it. Otherwise state that we automatically generated the circuit specifications and defined both claims relative to them.}}
+This agent review checked both Noir entry points in Lean. It derives soundness and completeness for full assignments from the supplied [RLN book](https://rate-limiting-nullifier.github.io/rln-docs/rln.html), including the linked formal specification.
 
 # Coverage
 
 ## Target Code and Revision
 
-{{Briefly describe the formal verification work and the code it covered.}}
-
-The following components were in scope.
-
-- [{{In-scope repository or component}}]({{commit-pinned-component-url}})
-
-<!-- List documented exclusions only. Identify the source revision and the tested formalization revision by role, even when they coincide. -->
-
-The following components were outside the formal verification scope.
-
-- [{{Excluded component}}]({{commit-pinned-exclusion-url}})
-
-The initial review used the following source revisions.
-
-- {{Source repository or snapshot}} — [`{{source revision}}`]({{commit-pinned-source-url}})
-
-The verification used the following revisions.
-
-- {{Tested code or formalization}} — `{{verification revision}}` ([verification record]({{verification-record-url}}))
-
-The review used the following repository clone.
-
-- [{{Audit clone name}}]({{audit-clone-url}})
-
-All file references in this document use Unix-style paths relative to the project’s root directory. Third-party code and dependencies are outside the review scope except where explicitly included.
+The local checkout `../rln.nr-jilgolfo` has no remote. The [workspace](Nargo.toml) comes from `main` at `f48fc4455a643ec4772fa8e41ae99582e41110cb`. The checked proof sources are at `8aac209a7380ce7ca99aeae5ad9a667f00e673c8` in this working history. See [v001](build-parameters.json) for the inputs. The review covers both entries and the dependencies they call. No external verifier, registry, proving backend or cryptographic security proof was checked.
 
 ## Supporting Documentation
 
-The following project documentation was available to the review team.
-
-- [{{Project document title}}]({{document-url}})
-
-This repository also references the following sources.
-
-- [{{Cited document or verification record}}]({{citation-url}})
+- [Formal circuit definitions](https://github.com/Rate-Limiting-Nullifier/rln-docs/blob/debd483ae1ccffb07996672360ff28013359f958/src/formal_spec.md)
+- [Registry behavior](https://github.com/Rate-Limiting-Nullifier/rln-docs/blob/debd483ae1ccffb07996672360ff28013359f958/src/smart_contract.md)
 
 ## Circuit List
 
-<!-- Give each reviewed entry point its own row and pinned source link. -->
-
 | Circuit | Pinned source entry |
 | --- | --- |
-| [{{Circuit name}} ({{entry point}})](#circuit-{{entry-id}}) | [`{{source file}}`]({{commit-pinned-entry-url}}) |
+| [signal](#circuit-signal-main) | [main](crates/signal/src/main.nr#L15-L42) |
+| [withdraw](#circuit-withdraw-main) | [main](crates/withdraw/src/main.nr#L3-L8) |
 
 ## Status
 
-<!-- If source review found a missing constraint, open this section with the exact operand, missing check, promised requirement and supported effect. Cite the requirement and code. Name the affected entry only when its caller and constraint path have been checked. Follow with what Lean proved under which hypotheses or at which helper, and whether the original entry claim is proved, open or formally refuted at that scope. -->
+[Signal compares truncated values](crates/signal/src/utils.nr#L19-L24) while [hashing the full ID](crates/signal/src/main.nr#L24-L39). At limit one, IDs zero and $`2^{32}`$ yield [distinct nullifiers for the same root](crates/signal/proofs/Examples.lean#L15-L18). A limit above 32 bits also passes. [The fold](crates/signal/src/utils.nr#L9-L13) accepts direction two as zero, so it admits a nonbinary witness with an equivalent binary path. See [signal W1 and W2](crates/signal/specification/SPEC_DECISIONS.md#3-left-out-of-the-ideal-specification).
 
-{{State whether the client supplied the formal specification, the review team derived it, or both contributed. Identify the source material.}}
+[Withdraw](crates/withdraw/src/main.nr#L3-L8) allows a public recipient of $`2^{160}`$. This violates the [chosen canonical address interpretation](crates/withdraw/specification/SPEC_DECISIONS.md#3-left-out-of-the-ideal-specification). This result concerns the circuit assignment. Proof substitution or incorrect payment has not been demonstrated.
 
-{{Give the number of gap decisions for each circuit and the number with human review pending. List each clause left out of the ideal specification in one sentence that says what an attacker is free to do, and link its row in the specification decisions.}}
-
-{{State the build result and the scope of the separate satisfiability checks. Count each proposition row under its direction. State whether the full soundness and completeness implications were proved.}}
+Each circuit has one decision pending human review. Lean checked a successful assignment for each entry and refuted both full soundness implications. Both full completeness implications hold under the [Poseidon contracts](shared_proof_support/Hashes.lean#L10-L22). The table excludes the two satisfiability proofs.
 
 | Proposition status | Soundness rows | Completeness rows |
 | --- | ---: | ---: |
-| Verified | {{count}} | {{count}} |
-| Verified under logical assumptions | {{count}} | {{count}} |
-| Partially verified | {{count}} | {{count}} |
-| Pending without a checked result | {{count}} | {{count}} |
-| Disproved in the current tables | {{count}} | {{count}} |
-| **Total** | **{{soundness total}}** | **{{completeness total}}** |
+| Verified | 0 | 3 |
+| Verified under logical assumptions | 4 | 6 |
+| Partially verified | 0 | 0 |
+| Pending without a checked result | 0 | 0 |
+| Disproved in the current tables | 5 | 0 |
+| **Total** | **9** | **9** |
 
-{{Explain the conditions on verified results and the remaining gaps or refutations. Link the relevant propositions or trust boundaries.}}
+The universal hash contract is open. The [compiler inventory](ENVIRONMENT.md) and each trust report distinguish native computation and source correspondence from mathematical hypotheses.
 
 ## Dependencies
 
 | Dependency | Pinned source |
 | --- | --- |
-| {{Dependency name}} | [`{{revision}}`]({{dependency-source-url}}) |
+| Lampe | [f95ffc0](https://github.com/PlanetMacro/lampe/tree/f95ffc03fa5d01b148a14c1e3fa0e7897f8db9e4) |
+| Poseidon | [5be402a](https://github.com/noir-lang/poseidon/tree/5be402ab30b42eca62634a60725cdb3ba55a2482) |
+| Lean | [Toolchain](lean-toolchain) and [manifest](lake-manifest.json) |
 
 # Formal Verification
 
 ## Regeneration
 
-To rerun the build with an AI agent, open the checkout and ask the agent to follow the build instructions in [AGENTS.md](AGENTS.md).
-
-To run the checks yourself, start at the root of a clean checkout of the revision of this agent review and check your tool versions and build parameters against the [prerequisites](AGENTS.md#prerequisites) and [build record](build-parameters.json).
-
-<!-- Replace the command placeholders with the tested commands and required arguments from AGENTS.md. For a source-only revision, replace the command blocks and result instructions with the current proof availability. -->
-
-To check a selected circuit proof, run
+Follow [AGENTS.md](AGENTS.md) for prerequisites. To check a single proof after translation, run
 
 ```sh
-{{scoped-proof-replay-command}}
+bash helper/global/replay.sh
+python3 helper/global/proofs.py crates/signal/proofs/property_1/theorem_1.lean
 ```
 
-To regenerate the translations and check all published Lean proofs for the release, run
+For the full set in a fresh checkout, run
 
 ```sh
-{{clean-release-replay-command}}
+bash helper/global/replay.sh
+python3 helper/global/proofs.py
 ```
 
-{{Give the expected success output and checked declaration count. Explain how to match those results to the theorem and trust report for each claimed proof in the proposition list.}} See the [checkout replay instructions](AGENTS.md#replay).
+Expect `Checked 20 proof files`, covering 18 property targets and two satisfiability targets. The first signal target also includes the separate limit refutation. Check the direction and hypotheses beside each theorem.
 
 ## Circuits
 
-<!-- Use the Markdown heading’s generated fragment for each circuit’s contents link. Preserve underscores in circuit names. Repeat the entry block below it for each reviewed entry point. Replace the Patches link with plain text “Patches (unpatched)” when the entry has no local patches. Ignore empty-directory markers. Mark pending artifacts in plain text. -->
+<a name="circuit-signal"></a>
 
-<a name="circuit-{{circuit-id}}"></a>
+### signal
 
-### {{Circuit name}}
+<a name="circuit-signal-main"></a>
 
-<a name="circuit-{{entry-id}}"></a>
+#### signal::main
 
-#### {{Entry point}}
+- [Specification](crates/signal/specification/SPECIFICATION.md)
+- [Specification Decisions](crates/signal/specification/SPEC_DECISIONS.md)
+- [Patches](crates/signal/patches/)
+- [Proposition List](crates/signal/specification/PROPOSITIONS.md)
+- [Trust Boundary](crates/signal/TRUSTBOUNDARY_INDEX.md)
 
-- [Specification]({{package-path}}/specification/SPECIFICATION.md)
-- [Specification Decisions]({{package-path}}/specification/SPEC_DECISIONS.md)
-- [Patches]({{package-path}}/patches/)
-- [Proposition List]({{package-path}}/specification/PROPOSITIONS.md)
-- [Trust Boundary]({{circuit-index-package-path}}/TRUSTBOUNDARY_INDEX.md)
+<a name="circuit-withdraw"></a>
+
+### withdraw
+
+<a name="circuit-withdraw-main"></a>
+
+#### withdraw::main
+
+- [Specification](crates/withdraw/specification/SPECIFICATION.md)
+- [Specification Decisions](crates/withdraw/specification/SPEC_DECISIONS.md)
+- [Patches](crates/withdraw/patches/)
+- [Proposition List](crates/withdraw/specification/PROPOSITIONS.md)
+- [Trust Boundary](crates/withdraw/TRUSTBOUNDARY_INDEX.md)
 
 # Our Methodology
 
-We document each formalization step, from the circuit specification to the theorem checked in Lean. This gives the project team and human reviewers a clear view of the trust boundary. They can see what the proof establishes, which assumptions it uses, and which checks the surrounding system must enforce.
+The agent review compares the reference predicates against the extracted call with all inputs and outputs fixed by the assignment. Each counterexample supplies a successful execution. Conditional proofs state exactly which primitive behavior they require.
