@@ -346,6 +346,17 @@
             "disproven": 0
           }
         }
+      },
+      "retained": {
+        "signal": [
+          "| W1 | [P1.1](PROPOSITIONS.md#soundness-propositions) | [Original ID below limit and both fit 32 bits](SPECIFICATION.md#p-1) | Removing only the limit cap still fails. [ID above limit](../proofs/Examples.lean#L15-L18) | Use an extra ID at a fixed root and limit. [The limit itself can also exceed 32 bits](../proofs/property_1/theorem_1.lean#L11) | refuted | [Counterexample](../proofs/property_1/theorem_1.lean#L8) \u00b7 [Inputs](../proofs/Examples.lean) |",
+          "| W2 | [P2.1](PROPOSITIONS.md#soundness-propositions) | [Each direction is zero or one](SPECIFICATION.md#p-2) | Under [Hashes](../../../shared_proof_support/Hashes.lean#L14-L22), [some binary path gives this root with the same leaf and siblings](../proofs/Retained.lean#L12-L21). | Supply two in place of zero without changing the root. | refuted | [Counterexample](../proofs/property_2/theorem_2.lean#L8) \u00b7 [Inputs](../proofs/Examples.lean) |",
+          "| W-all | [P-shared.1](PROPOSITIONS.md#soundness-propositions) | R implies S | Composition under investigation | Violate the clauses above | refuted | [Refutation](../proofs/property_6/theorem_6.lean#L8) |"
+        ],
+        "withdraw": [
+          "| W1 | [P1.1](PROPOSITIONS.md#soundness-propositions) | [Canonical 160-bit address](SPECIFICATION.md#p-1) | None. [Any scalar can replace the address](../proofs/Binding.lean#L7-L10) in R. | Supply a value that would alias a recipient after truncation. | refuted | [Counterexample](../proofs/property_1/theorem_1.lean#L8) \u00b7 [Inputs](../proofs/Examples.lean) |",
+          "| W-all | [P-shared.1](PROPOSITIONS.md#soundness-propositions) | R implies S | Composition under investigation | Violate the clauses above | refuted | [Refutation](../proofs/property_3/theorem_3.lean#L8) |"
+        ]
       }
     }
   }
