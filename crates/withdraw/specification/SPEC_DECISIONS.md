@@ -27,6 +27,8 @@ Pending.
 
 ## 3. Left out of the ideal specification
 
+The [honest assignment](../proofs/Honest.lean#L4) satisfies every ideal clause in Lean using the [independent permutation](../../../shared_proof_support/Ideal.lean). It exercises every guard. No transcription change was needed.
+
 Pending.
 
 ## 4. Corrections of this specification
