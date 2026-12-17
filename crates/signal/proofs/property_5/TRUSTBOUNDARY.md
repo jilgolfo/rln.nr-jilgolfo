@@ -1,0 +1,37 @@
+# Trust boundary for signal P5.1
+
+[Proposition index](../../specification/PROPOSITIONS.md#proposition-index) · [Circuit specification](../../specification/SPECIFICATION.md#10-circuit-statement)
+
+## Claim
+
+For every public x and private w, **Nullifier**<br>$`R(x,w)\Rightarrow`$<br>$`n=H_1(H_3(s,e,m))`$.
+
+## Checked declaration
+
+No checked theorem is available.
+
+## Case analysis
+
+| Part of the claim | State | Lean result | Circuit code | Enforced outside the circuit |
+| --- | --- | --- | --- | --- |
+| Nullifier | proof open | none | [main](../../src/main.nr#L15-L42) | none found |
+
+Nullifier still needs a soundness proof.
+
+## Circuit trust boundary
+
+[Extraction assumptions](../../transpile_lampe/TRUSTBOUNDARY.md) remain unresolved.
+
+<details>
+<summary>Compiler assumptions</summary>
+
+Kernel dependencies await a checked theorem.
+
+</details>
+
+<details>
+<summary>Lean standard assumptions</summary>
+
+Kernel dependencies await a checked theorem.
+
+</details>
