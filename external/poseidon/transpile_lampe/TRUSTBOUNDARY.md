@@ -8,6 +8,8 @@ The shared dependency computes the one-, two- and three-input BN254 hashes for t
 
 [Fixed arities](poseidon-0.0.0/Extracted/Poseidon/Bn254.lean#L10-L38) initialize a leading zero and return lane zero of [x5_2, x5_3 or x5_4](poseidon-0.0.0/Extracted/Poseidon/Bn254/Perm.lean#L10-L32). The [environment](poseidon-0.0.0/Extracted.lean) supplies named calls. No translation correctness theorem is credited.
 
+[Signal](../../../crates/signal/src/main.nr#L24-L41) uses all three arities including repeated pairs in its [path](../../../crates/signal/src/utils.nr#L5-L17). [Withdrawal](../../../crates/withdraw/src/main.nr#L3-L8) uses the unary hash. Both extractions reproduced the same files and compiled. Other arities, callers and sponge mode are outside this result.
+
 ## Case analysis
 
 | Part of the claim | State | Lean result | Circuit code | Enforced outside the circuit |

@@ -6,7 +6,7 @@ There exist public x and private w satisfying R(x,w) in the extracted BN254 mode
 
 ## Checked declaration
 
-[`RLN.Signal.satisfiable`](theorem.lean#L12) has no hypotheses. [Assignments and computation](Candidate.lean) reproduce Nargo 1.0.0-beta.3 output from the unmodified package, reduced to canonical field representatives. The Lean proof checks these values independently of Nargo.
+[`RLN.Signal.satisfiable`](theorem.lean#L13) has no hypotheses. [Assignments and computation](Candidate.lean) reproduce Nargo 1.0.0-beta.3 output from the unmodified package, reduced to canonical field representatives. The Lean proof checks these values independently of Nargo.
 
 ## Case analysis
 

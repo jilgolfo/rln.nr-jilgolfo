@@ -6,7 +6,9 @@ For R(x,w), x contains the address and returned commitment. The secret forms w. 
 
 ## Checked declaration
 
-[main](withdraw-0.0.0/Extracted/Main.lean#L10) passes only the secret to hash_1. The public address occupies the second ABI slot. The [environment](withdraw-0.0.0/Extracted.lean) supplies named calls. No translation correctness theorem is credited.
+[main](withdraw-0.0.0/Extracted/Main.lean#L10-L12) passes only the secret to hash_1. The public address occupies the second ABI slot. The [environment](withdraw-0.0.0/Extracted.lean) supplies named calls. No translation correctness theorem is credited.
+
+The [replay](../../../helper/global/extract.py) checked each staged patch and reproduced the generated source. Lake compiled this environment, and the [entry theorem](../proofs/satisfiability/theorem.lean) checks a concrete execution including all outputs.
 
 ## Case analysis
 

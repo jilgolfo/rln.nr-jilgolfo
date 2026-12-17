@@ -39,7 +39,7 @@ The result concerns complete assignments. A deployment must check [protocol bind
 <details>
 <summary>Compiler assumptions</summary>
 
-The kernel inventory for `RLN.Withdraw.property_1` has 152 distinct names. [102 environment and 46 field certificate decisions](../../../../ENVIRONMENT.md) enter through the [full call and BN254 parameter](../../../../shared_proof_support/satisfiability/Returns.lean#L8-L54). Their execution and [Noir correspondence](../../transpile_lampe/TRUSTBOUNDARY.md) remain unresolved.
+The kernel inventory for `RLN.Withdraw.property_1` has 152 distinct names. [102 environment and 46 field certificate decisions](../../../../ENVIRONMENT.md) enter through the [BN254 parameter](../../../../shared_proof_support/satisfiability/Returns.lean#L8-L54). Their execution and [Noir correspondence](../../transpile_lampe/TRUSTBOUNDARY.md) remain unresolved.
 
 - `RLN.Withdraw.wideCheck._native.native_decide.ax_1_1` · [unresolved]
 
@@ -52,7 +52,7 @@ The kernel inventory for `RLN.Withdraw.property_1` has 152 distinct names. [102 
 
 - `propext`, `Classical.choice`, `Quot.sound` · [resolved]
 
-  The agent review accepts these foundations for logical extensionality, classical witnesses and finite-map quotients in the [entry](../../transpile_lampe/TRUSTBOUNDARY.md) and [heap semantics](../../../../shared_proof_support/satisfiability/Core.lean#L9-L84).
+  The agent review accepts extensionality, classical choice and quotient reasoning for [field arithmetic](../../../../shared_proof_support/Ideal.lean) and, where used, [heap semantics](../../../../shared_proof_support/satisfiability/Core.lean#L9-L84). See the [foundation declarations](../../transpile_lampe/TRUSTBOUNDARY.md).
 
 </details>
 
@@ -63,7 +63,7 @@ The [honest assignment](../Honest.lean#L4) satisfies the ideal predicate. The ad
 <details>
 <summary>Compiler assumptions</summary>
 
-The kernel inventory for `RLN.Withdraw.honest` has 50 distinct names. [46 field certificate decisions](../../../../ENVIRONMENT.md) enter through the [full call and BN254 parameter](../../../../shared_proof_support/satisfiability/Returns.lean#L8-L54). Their execution and [Noir correspondence](../../transpile_lampe/TRUSTBOUNDARY.md) remain unresolved.
+The kernel inventory for `RLN.Withdraw.honest` has 50 distinct names. [46 field certificate decisions](../../../../ENVIRONMENT.md) enter through the [BN254 parameter](../../../../shared_proof_support/satisfiability/Returns.lean#L8-L54). Their execution and [Noir correspondence](../../transpile_lampe/TRUSTBOUNDARY.md) remain unresolved.
 
 - `RLN.Withdraw.honest._native.native_decide.ax_1_1` · [unresolved]
 
@@ -76,14 +76,14 @@ The kernel inventory for `RLN.Withdraw.honest` has 50 distinct names. [46 field 
 
 - `propext`, `Classical.choice`, `Quot.sound` · [resolved]
 
-  The agent review accepts these foundations for logical extensionality, classical witnesses and finite-map quotients in the [entry](../../transpile_lampe/TRUSTBOUNDARY.md) and [heap semantics](../../../../shared_proof_support/satisfiability/Core.lean#L9-L84).
+  The agent review accepts extensionality, classical choice and quotient reasoning for [field arithmetic](../../../../shared_proof_support/Ideal.lean) and, where used, [heap semantics](../../../../shared_proof_support/satisfiability/Core.lean#L9-L84). See the [foundation declarations](../../transpile_lampe/TRUSTBOUNDARY.md).
 
 </details>
 
 <details>
 <summary>Compiler assumptions</summary>
 
-The kernel inventory for `RLN.Withdraw.substitute`, `RLN.Withdraw.characterization` has 152 distinct names. [102 environment and 46 field certificate decisions](../../../../ENVIRONMENT.md) enter through the [full call and BN254 parameter](../../../../shared_proof_support/satisfiability/Returns.lean#L8-L54). Their execution and [Noir correspondence](../../transpile_lampe/TRUSTBOUNDARY.md) remain unresolved.
+The kernel inventory for `RLN.Withdraw.substitute`, `RLN.Withdraw.characterization` has 152 distinct names. [102 environment and 46 field certificate decisions](../../../../ENVIRONMENT.md) enter through the [BN254 parameter](../../../../shared_proof_support/satisfiability/Returns.lean#L8-L54). Their execution and [Noir correspondence](../../transpile_lampe/TRUSTBOUNDARY.md) remain unresolved.
 
 - `RLN.Withdraw.uniqueMain._native.native_decide.ax_1_1` · [unresolved]
 
@@ -96,6 +96,6 @@ The kernel inventory for `RLN.Withdraw.substitute`, `RLN.Withdraw.characterizati
 
 - `propext`, `Classical.choice`, `Quot.sound` · [resolved]
 
-  The agent review accepts these foundations for logical extensionality, classical witnesses and finite-map quotients in the [entry](../../transpile_lampe/TRUSTBOUNDARY.md) and [heap semantics](../../../../shared_proof_support/satisfiability/Core.lean#L9-L84).
+  The agent review accepts extensionality, classical choice and quotient reasoning for [field arithmetic](../../../../shared_proof_support/Ideal.lean) and, where used, [heap semantics](../../../../shared_proof_support/satisfiability/Core.lean#L9-L84). See the [foundation declarations](../../transpile_lampe/TRUSTBOUNDARY.md).
 
 </details>

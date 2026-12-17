@@ -6,7 +6,9 @@ For R(x,w), x contains the public signal coordinate, external nullifier and retu
 
 ## Checked declaration
 
-[main](signal-0.0.0/Extracted/Main.lean#L10) passes the 16 siblings and directions to [the root fold and calls the comparison](signal-0.0.0/Extracted/Utils.lean#L10-L28). The helper takes directions first. Equality to one selects right. The comparison casts both fields to u32. Hashes use the original fields. The [environment](signal-0.0.0/Extracted.lean) supplies named calls. No translation correctness theorem is credited.
+[main](signal-0.0.0/Extracted/Main.lean#L12-L21) passes the 16 siblings and directions to [the root fold and calls the comparison](signal-0.0.0/Extracted/Utils.lean#L10-L28). The helper takes directions first. Equality to one selects right. The comparison casts both fields to u32. Hashes use the original fields. The [environment](signal-0.0.0/Extracted.lean) supplies named calls. No translation correctness theorem is credited.
+
+The [replay](../../../helper/global/extract.py) checked each staged patch and reproduced the generated source. Lake compiled this environment, and the [entry theorem](../proofs/satisfiability/theorem.lean) checks a concrete execution including all outputs.
 
 ## Case analysis
 
