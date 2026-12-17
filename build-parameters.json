@@ -147,18 +147,27 @@
           "P1.1": {
             "file_id": 1,
             "direction": "soundness",
-            "claim": "**Counter range**<br>$`R(x,w)\\Rightarrow`$<br>$`0\\le [m]\\lt [L]\\lt 2^{32}`$",
+            "claim": "**The comparison discards high bits**<br>$`R(x,w)\\Rightarrow`$<br>$`0\\le [m]\\lt [L]\\lt 2^{32}`$",
             "theorem": "crates/signal/proofs/property_1/theorem_1.lean",
             "trust": "crates/signal/proofs/property_1/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "disproven",
+            "declarations": [
+              "RLN.Signal.property_1",
+              "RLN.Signal.limitTooWide"
+            ],
+            "case": "At limit one, IDs zero and $`2^{32}`$ yield the same comparison and root but different nullifiers. A prover can use an extra counter slot at the circuit boundary. A limit of $`2^{32}+1`$ also passes for ID zero. The full ID enters the slope and the full limit enters the leaf."
           },
           "P2.1": {
             "file_id": 2,
             "direction": "soundness",
-            "claim": "**Binary path**<br>$`R(x,w)\\Rightarrow`$<br>$`\\forall i\\lt16,\\ d_i\\in\\{0,1\\}`$",
+            "claim": "**Path directions need no bit encoding**<br>$`R(x,w)\\Rightarrow`$<br>$`\\forall i\\lt16,\\ d_i\\in\\{0,1\\}`$",
             "theorem": "crates/signal/proofs/property_2/theorem_2.lean",
             "trust": "crates/signal/proofs/property_2/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "disproven",
+            "declarations": [
+              "RLN.Signal.property_2"
+            ],
+            "case": "The first direction can be two. Equality to one yields false, just as for zero. The same public output also has a binary path, so this witness discrepancy does not demonstrate false public membership."
           },
           "P3.1": {
             "file_id": 3,
@@ -187,10 +196,14 @@
           "P-shared.1": {
             "file_id": 6,
             "direction": "soundness",
-            "claim": "**Composition**<br>$`R(x,w)\\Rightarrow`$<br>$`S(x,w)`$",
+            "claim": "**The comparison discards high bits**<br>$`R(x,w)\\Rightarrow`$<br>$`S(x,w)`$",
             "theorem": "crates/signal/proofs/property_6/theorem_6.lean",
             "trust": "crates/signal/proofs/property_6/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "disproven",
+            "declarations": [
+              "RLN.Signal.property_6"
+            ],
+            "case": "At limit one, IDs zero and $`2^{32}`$ yield the same comparison and root but different nullifiers. A prover can use an extra counter slot at the circuit boundary. A limit of $`2^{32}+1`$ also passes for ID zero. The full ID enters the slope and the full limit enters the leaf."
           },
           "Q1.1": {
             "file_id": 7,
@@ -245,10 +258,14 @@
           "P1.1": {
             "file_id": 1,
             "direction": "soundness",
-            "claim": "**Recipient encoding**<br>$`R(x,w)\\Rightarrow`$<br>$`[A]\\lt2^{160}`$",
+            "claim": "**The recipient has no 160-bit check**<br>$`R(x,w)\\Rightarrow`$<br>$`[A]\\lt2^{160}`$",
             "theorem": "crates/withdraw/proofs/property_1/theorem_1.lean",
             "trust": "crates/withdraw/proofs/property_1/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "disproven",
+            "declarations": [
+              "RLN.Withdraw.property_1"
+            ],
+            "case": "The address can be $`2^{160}`$ even though D1 requires a canonical Ethereum encoding. The address never enters the commitment. This shows no proof substitution or payout theft."
           },
           "P2.1": {
             "file_id": 2,
@@ -261,10 +278,14 @@
           "P-shared.1": {
             "file_id": 3,
             "direction": "soundness",
-            "claim": "**Composition**<br>$`R(x,w)\\Rightarrow`$<br>$`S(x,w)`$",
+            "claim": "**The recipient has no 160-bit check**<br>$`R(x,w)\\Rightarrow`$<br>$`S(x,w)`$",
             "theorem": "crates/withdraw/proofs/property_3/theorem_3.lean",
             "trust": "crates/withdraw/proofs/property_3/TRUSTBOUNDARY.md",
-            "status": "pending"
+            "status": "disproven",
+            "declarations": [
+              "RLN.Withdraw.property_3"
+            ],
+            "case": "The address can be $`2^{160}`$ even though D1 requires a canonical Ethereum encoding. The address never enters the commitment. This shows no proof substitution or payout theft."
           },
           "Q1.1": {
             "file_id": 4,
@@ -295,11 +316,11 @@
       "property_counts": {
         "signal": {
           "soundness": {
-            "pending": 6,
+            "pending": 3,
             "partially verified": 0,
             "verified (logical assumptions)": 0,
             "verified": 0,
-            "disproven": 0
+            "disproven": 3
           },
           "completeness": {
             "pending": 6,
@@ -311,11 +332,11 @@
         },
         "withdraw": {
           "soundness": {
-            "pending": 3,
+            "pending": 1,
             "partially verified": 0,
             "verified (logical assumptions)": 0,
             "verified": 0,
-            "disproven": 0
+            "disproven": 2
           },
           "completeness": {
             "pending": 3,

@@ -29,7 +29,10 @@ Pending.
 
 The [honest assignment](../proofs/Honest.lean#L4) satisfies every ideal clause in Lean using the [independent permutation](../../../shared_proof_support/Ideal.lean). It exercises every guard. No transcription change was needed.
 
-Pending.
+| ID | Row | Ideal clause | Clause that the circuit meets | What an attacker is free to do | Cause | Evidence |
+| --- | --- | --- | --- | --- | --- | --- |
+| W1 | [P1.1](PROPOSITIONS.md#soundness-propositions) | [Canonical 160-bit address](SPECIFICATION.md#p-1) | Under investigation | The recipient has no 160-bit check | refuted | [Counterexample](../proofs/property_1/theorem_1.lean#L8) · [Inputs](../proofs/Examples.lean) |
+| W-all | [P-shared.1](PROPOSITIONS.md#soundness-propositions) | R implies S | Composition under investigation | Violate the clauses above | refuted | [Refutation](../proofs/property_3/theorem_3.lean#L8) |
 
 ## 4. Corrections of this specification
 
